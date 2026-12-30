@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intro to Programming Hub | HCMUTE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>
+          <h1>IntroProg Hub</h1>
+          <p>HCMUTE • C/C++</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="docs">
+          <span>📚</span> Tài liệu & Lý thuyết
+        </button>
+        <button class="nav-btn" data-tab="exams">
+          <span>📝</span> Đề thi & Code mẫu
+        </button>
+        <button class="nav-btn" data-tab="quiz">
+          <span>🧠</span> Ôn tập Trắc nghiệm
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn-secondary full-width">
+          🌙 Đổi giao diện Sáng/Tối
+        </button>
+        <p class="hint">Dữ liệu tự động lưu trên trình duyệt (localStorage)</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Tài liệu & Lý thuyết</h2>
+          <p id="pageSubtitle" class="subtitle">Hệ thống tài liệu 8 chương môn Nhập môn Lập trình (C/C++)</p>
+        </div>
+        <div class="topbar-actions">
+          <input type="text" id="searchInput" placeholder="Tìm kiếm tài liệu, đề thi, từ khóa..." />
+          <button id="openAddModalBtn" class="btn-primary">+ Thêm mới</button>
+        </div>
+      </header>
+
+      <!-- Tab 1: Docs & Theory -->
+      <section id="tab-docs" class="tab-panel active">
+        <div class="filter-bar" id="chapterFilterBar">
+          <button class="chip active" data-chapter="all">Tất cả chương</button>
+        </div>
+        <div id="docsGrid" class="card-grid"></div>
+      </section>
+
+      <!-- Tab 2: Exams & Code Samples -->
+      <section id="tab-exams" class="tab-panel">
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Tổng số đề / mẫu</span>
+            <strong id="statTotalExams">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Đã nắm chắc</span>
+            <strong id="statDoneExams" class="text-green">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Đang ôn tập</span>
+            <strong id="statReviewExams" class="text-amber">0</strong>
+          </div>
+        </div>
+        <div id="examsList" class="stack-list"></div>
+      </section>
+
+      <!-- Tab 3: Quiz -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="quiz-header">
+          <div>
+            <h3>English MCQ Practice (CLC)</h3>
+            <p class="subtitle">Luyện tập trắc nghiệm tiếng Anh kèm giải thích chi tiết</p>
+          </div>
+          <div class="quiz-score-badge">
+            Điểm: <span id="quizScore">0</span> / <span id="quizAnswered">0</span>
+          </div>
+        </div>
+        <div id="quizContainer" class="quiz-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Add Document / Exam -->
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Thêm Tài liệu / Đề thi mới</h3>
+        <button id="closeModalBtn" class="icon-btn">&times;</button>
+      </div>
+      <form id="addItemForm">
+        <div class="form-group">
+          <label>Loại mục</label>
+          <select id="itemType">
+            <option value="doc">Tài liệu / Lý thuyết</option>
+            <option value="exam">Đề thi / Code mẫu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tiêu đề</label>
+          <input type="text" id="itemTitle" required placeholder="VD: Đề cuối kỳ HK1 2025-2026" />
+        </div>
+        <div class="form-group">
+          <label>Chương</label>
+          <select id="itemChapter">
+            <option value="Ch 1">Ch 1: Intro & Basics</option>
+            <option value="Ch 2">Ch 2: Variables & Operators</option>
+            <option value="Ch 3">Ch 3: Conditionals</option>
+            <option value="Ch 4">Ch 4: Loops</option>
+            <option value="Ch 5">Ch 5: Functions</option>
+            <option value="Ch 6">Ch 6: Arrays & Matrices</option>
+            <option value="Ch 7">Ch 7: Strings (char[])</option>
+            <option value="Ch 8">Ch 8: Pointers & Structs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mô tả ngắn / Ghi chú</label>
+          <textarea id="itemDesc" rows="3" placeholder="Tóm tắt nội dung hoặc mẹo cần nhớ..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Link tài liệu / PDF (tùy chọn)</label>
+          <input type="url" id="itemLink" placeholder="https://..." />
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn-secondary">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu vào danh sách</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
