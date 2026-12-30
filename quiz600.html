@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhập môn Lập trình C/C++ — Sổ tay Lý thuyết & 600 Câu Trắc nghiệm</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — DARK IDE (#0d1117 / #161b22) & LIGHT MODE
+       100% OFFLINE — NO EXTERNAL CDN, NO EXTERNAL FONTS
+       ========================================================================= */
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f3f6;
+      --surface-3: #e6ebf1;
+      --border: #d0d7de;
+      --border-strong: #afb8c1;
+      --text: #1f2328;
+      --text-muted: #57606a;
+      --text-soft: #6e7781;
+      --primary: #0969da;
+      --primary-hover: #0550ae;
+      --primary-soft: rgba(9, 105, 218, 0.1);
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.08);
+      --success: #1a7f37;
+      --success-bg: rgba(26, 127, 55, 0.1);
+      --success-border: #2da44e;
+      --danger: #cf222e;
+      --danger-bg: rgba(207, 34, 46, 0.1);
+      --danger-border: #fa4549;
+      --warn: #9a6700;
+      --warn-bg: rgba(212, 167, 44, 0.14);
+      --warn-border: #bf8700;
+      --code-bg: #f6f8fa;
+      --code-head: #eaeef2;
+      --shadow: 0 2px 12px rgba(31, 35, 40, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+      /* Syntax tokens (Light) */
+      --tok-kw: #cf222e;
+      --tok-type: #0550ae;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-pre: #8250df;
+      --tok-cmt: #6e7781;
+      --tok-fn: #953800;
+    }
+
+    html.dark {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c2128;
+      --surface-3: #21262d;
+      --border: #30363d;
+      --border-strong: #484f58;
+      --text: #e6edf3;
+      --text-muted: #9198a1;
+      --text-soft: #6e7681;
+      --primary: #58a6ff;
+      --primary-hover: #79c0ff;
+      --primary-soft: rgba(88, 166, 255, 0.14);
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --success: #3fb950;
+      --success-bg: rgba(63, 185, 80, 0.14);
+      --success-border: #3fb950;
+      --danger: #f85149;
+      --danger-bg: rgba(248, 81, 73, 0.14);
+      --danger-border: #f85149;
+      --warn: #d29922;
+      --warn-bg: rgba(210, 153, 34, 0.14);
+      --warn-border: #d29922;
+      --code-bg: #090d13;
+      --code-head: #1c2128;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+      /* Syntax tokens (GitHub Dark IDE) */
+      --tok-kw: #ff7b72;
+      --tok-type: #79c0ff;
+      --tok-str: #a5d6ff;
+      --tok-num: #79c0ff;
+      --tok-pre: #d2a8ff;
+      --tok-cmt: #8b949e;
+      --tok-fn: #d2a8ff;
+    }
+
+    /* =========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    code { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* Header & 5-Tab Nav */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 60px; padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1f6feb, #3fb950);
+      color: #fff; font-family: var(--font-mono); font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-tabs {
+      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      white-space: nowrap; color: var(--text-muted); transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+    .tab-btn:hover { background: var(--surface-3); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    main { flex: 1; padding: 20px 0 44px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; transition: all 0.14s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #0d1117; }
+    html:not(.dark) .btn-primary { color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-3); }
+    .btn-success { background: var(--success); color: #0d1117; }
+    html:not(.dark) .btn-success { color: #ffffff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .btn-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface-2); font-size: 15px;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-neutral { background: var(--surface-3); color: var(--text-muted); }
+
+    .input, .select {
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 7px 11px; font-size: 13px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+
+    /* =========================================================================
+       3. CODE BLOCKS & FILL-IN-THE-BLANK TOKENS
+       ========================================================================= */
+    .code-wrap {
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      background: var(--code-bg); margin: 10px 0;
+    }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; background: var(--code-head); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+    }
+    pre.code-block {
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.65;
+      padding: 12px 14px; overflow-x: auto; tab-size: 2; color: var(--text);
+    }
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-type { color: var(--tok-type); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-pre { color: var(--tok-pre); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-fn { color: var(--tok-fn); }
+
+    .code-blank {
+      display: inline-block; padding: 1px 10px; margin: 0 2px; border-radius: 6px;
+      border: 1.5px dashed var(--primary); background: var(--primary-soft); color: var(--primary);
+      font-weight: 700; transition: all 0.2s ease;
+    }
+    .code-blank.filled-correct {
+      border: 1.5px solid var(--success-border); background: var(--success-bg); color: var(--success);
+      box-shadow: 0 0 12px rgba(63, 185, 80, 0.25);
+    }
+    .code-blank.filled-wrong {
+      border: 1.5px solid var(--danger-border); background: var(--danger-bg); color: var(--danger);
+      text-decoration: line-through;
+    }
+    .code-blank.filled-answer {
+      border: 1.5px solid var(--success-border); background: var(--success-bg); color: var(--success);
+      margin-left: 6px;
+    }
+
+    /* =========================================================================
+       4. DASHBOARD & GRIDS
+       ========================================================================= */
+    .hero {
+      border-radius: 16px; padding: 24px 26px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, #161b22 0%, #0d2240 55%, #0c2d2a 100%);
+      color: #e6edf3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    html:not(.dark) .hero {
+      background: linear-gradient(135deg, #0969da 0%, #1f6feb 60%, #1a7f37 100%);
+      color: #fff;
+    }
+    .hero h2 { font-size: clamp(20px, 2.8vw, 26px); font-weight: 800; margin: 6px 0; }
+    .hero p { font-size: 13.5px; opacity: 0.9; max-width: 680px; }
+
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px; transition: border-color 0.15s;
+    }
+    .kpi-card.clickable { cursor: pointer; }
+    .kpi-card.clickable:hover { border-color: var(--primary); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 25px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+
+    .bar-row { display: grid; grid-template-columns: 200px 1fr 78px; gap: 10px; align-items: center; font-size: 12.5px; padding: 6px 0; }
+    @media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 64px; } .bar-row .bar-track { grid-column: 1 / -1; } }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.3s ease; }
+
+    /* =========================================================================
+       5. THEORY READER LAYOUT (MDN / DEVDOCS STYLE)
+       ========================================================================= */
+    .theory-layout {
+      display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) {
+      .theory-layout { grid-template-columns: 1fr; }
+      .theory-sidebar { position: static !important; }
+    }
+    .theory-sidebar {
+      position: sticky; top: 118px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; max-height: calc(100vh - 138px); overflow-y: auto;
+    }
+    .toc-item {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; color: var(--text-muted); margin-bottom: 3px; transition: all 0.14s;
+    }
+    .toc-item:hover { background: var(--surface-3); color: var(--text); }
+    .toc-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .toc-check { color: var(--success); font-weight: 800; flex-shrink: 0; }
+
+    .theory-reader {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px;
+    }
+    @media (max-width: 640px) { .theory-reader { padding: 18px 16px; } }
+    .theory-prose { max-width: 820px; margin: 0 auto; line-height: 1.75; }
+    .theory-prose h2 { font-size: 1.5em; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .theory-prose h3 { font-size: 1.15em; font-weight: 700; margin: 22px 0 8px; color: var(--primary); }
+    .theory-prose p { margin: 8px 0; }
+    .theory-prose ul, .theory-prose ol { margin: 8px 0 12px 22px; }
+    .theory-prose li { margin: 4px 0; }
+    .theory-prose code.inline {
+      background: var(--surface-3); padding: 2px 6px; border-radius: 5px;
+      font-size: 0.9em; color: var(--primary); border: 1px solid var(--border);
+    }
+
+    .callout {
+      border-radius: 10px; padding: 13px 16px; margin: 14px 0; border-left: 4px solid;
+      font-size: 0.94em;
+    }
+    .callout-info { background: var(--primary-soft); border-color: var(--primary); }
+    .callout-trap { background: var(--warn-bg); border-color: var(--warn-border); }
+    .callout-tip { background: var(--success-bg); border-color: var(--success-border); }
+    .callout-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; }
+    table.doc-tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    table.doc-tbl th, table.doc-tbl td {
+      padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    table.doc-tbl th { background: var(--surface-2); font-weight: 700; color: var(--text); white-space: nowrap; }
+    table.doc-tbl tr:last-child td { border-bottom: none; }
+
+    /* Interactive Mini Widgets */
+    .widget-box {
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 16px; margin: 16px 0;
+    }
+    .stack-viz {
+      display: flex; flex-direction: column-reverse; gap: 6px;
+      border: 2px solid var(--border-strong); border-top: none; border-radius: 0 0 10px 10px;
+      padding: 10px; min-height: 160px; max-width: 180px; background: var(--code-bg);
+    }
+    .stack-slot {
+      text-align: center; padding: 5px 8px; border-radius: 6px;
+      background: var(--primary-soft); border: 1px solid var(--primary);
+      color: var(--primary); font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+    }
+
+    /* =========================================================================
+       6. PRACTICE / EXAM / BANK
+       ========================================================================= */
+    .grid-practice { display: grid; grid-template-columns: 1fr 310px; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .grid-practice { grid-template-columns: 1fr; } }
+
+    .filter-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .option-list { display: grid; gap: 9px; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: var(--surface-2);
+      display: flex; align-items: center; gap: 12px; transition: all 0.14s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.correct { border-color: var(--success-border); background: var(--success-bg); }
+    .option-btn.wrong { border-color: var(--danger-border); background: var(--danger-bg); }
+    .option-key {
+      width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12.5px; background: var(--surface-3);
+    }
+    .option-btn.selected .option-key { background: var(--primary); color: #0d1117; }
+    .option-btn.correct .option-key { background: var(--success); color: #0d1117; }
+    .option-btn.wrong .option-key { background: var(--danger); color: #0d1117; }
+    .option-text { font-family: var(--font-mono); font-size: 13.5px; word-break: break-word; }
+
+    .explain-box {
+      padding: 13px 16px; border-radius: 10px; border: 1px solid var(--border-strong);
+      font-size: 13.5px; line-height: 1.6;
+    }
+    .explain-box.ok { border-color: var(--success-border); background: var(--success-bg); }
+    .explain-box.bad { border-color: var(--danger-border); background: var(--danger-bg); }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+    @media (max-width: 480px) { .palette-grid { grid-template-columns: repeat(6, 1fr); } }
+    .pal-btn {
+      height: 30px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: var(--surface-3); color: var(--text-muted);
+    }
+    .pal-btn.ok { background: var(--success); color: #0d1117; }
+    .pal-btn.bad { background: var(--danger); color: #0d1117; }
+    .pal-btn.done { background: var(--primary); color: #0d1117; }
+    .pal-btn.flag { box-shadow: inset 0 0 0 2px var(--warn-border); }
+    .pal-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    .bank-item { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .bank-item:last-child { border-bottom: none; }
+    .bank-item:hover { background: var(--surface-2); }
+
+    footer { border-top: 1px solid var(--border); padding: 14px 16px; text-align: center; font-size: 12px; color: var(--text-muted); }
+    kbd { display: inline-block; padding: 1px 6px; border-radius: 5px; background: var(--surface-3); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 11px; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 22px; max-width: 440px; width: 100%;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 70;
+      background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand" onclick="switchTab('overview')">
+          <div class="brand-logo">C++</div>
+          <div style="min-width:0">
+            <div class="flex items-center gap-2">
+              <h1 class="brand-title">Nhập môn Lập trình C/C++</h1>
+              <span id="hdr-badge" class="badge badge-primary">600 câu + Lý thuyết</span>
+            </div>
+            <p class="brand-sub">Sổ tay 11 chương • 500 Trắc nghiệm • 100 Điền khuyết • 100% Offline</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-theme" class="btn-icon" title="Chuyển Sáng / Tối">☀️</button>
+          <button id="btn-reset" class="btn btn-danger btn-sm">Đặt lại</button>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="nav-tabs">
+        <button data-tab="overview" class="tab-btn active">📊 Tổng quan</button>
+        <button data-tab="theory" class="tab-btn">📖 Tổng hợp Lý thuyết</button>
+        <button data-tab="practice" class="tab-btn">🎯 Luyện tập (600)</button>
+        <button data-tab="exam" class="tab-btn">⏱ Thi thử tính giờ</button>
+        <button data-tab="bank" class="tab-btn">🗂 Ngân hàng 600 câu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-overview" class="fade-in"></section>
+    <section id="view-theory" class="hidden fade-in"></section>
+    <section id="view-practice" class="hidden fade-in"></section>
+    <section id="view-exam" class="hidden fade-in"></section>
+    <section id="view-bank" class="hidden fade-in"></section>
+  </main>
+
+  <footer>
+    Phím tắt Luyện tập: <kbd>A/B/C/D</kbd> hoặc <kbd>1–4</kbd> chọn đáp án • <kbd>←</kbd>/<kbd>→</kbd> chuyển câu • <kbd>B</kbd> đánh dấu. Tiến độ tự lưu cục bộ (<code>cpp_quiz_progress_v2</code>).
+  </footer>
+
+  <!-- Modal & Toast -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="modal-title" style="font-size:17px;font-weight:800;margin-bottom:8px;">Xác nhận</h3>
+      <p id="modal-msg" style="font-size:13.5px;color:var(--text-muted);line-height:1.6;margin-bottom:18px;"></p>
+      <div class="flex gap-2" style="justify-content:flex-end;">
+        <button id="modal-cancel" class="btn btn-secondary">Hủy</button>
+        <button id="modal-confirm" class="btn btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. UTILITIES, SEEDED PRNG & SINGLE-PASS C/C++ TOKENIZER
+       ========================================================================= */
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const rng = mulberry32(20261230);
+    const randInt = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+    function shuffleArray(arr, localRng = Math.random) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(localRng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Single-pass C/C++ syntax highlighter + interactive ___BLANK___ renderer
+    function highlightCpp(code, blankOpts = null) {
+      if (!code) return '';
+      const escaped = esc(code);
+      const re = /(___BLANK___|\/\/[^\n]*|\/\*[\s\S]*?\*\/|^[ \t]*#\s*\w+[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:int|double|float|char|void|bool|short|long|unsigned|signed|const|static|size_t|string|auto|enum)\b|\b(?:if|else|switch|case|default|for|while|do|break|continue|return|using|namespace|sizeof|struct|class|new|delete|true|false|NULL|nullptr)\b|\b(?:cout|cin|printf|scanf|puts|strlen|strcmp|strcpy|strcat|abs|fabs|pow|sqrt|fixed|setw|setprecision|ignore|getline|endl|std|swap|max|min)\b|\b0[xX][0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b)/gm;
+      return escaped.replace(re, (m) => {
+        if (m === '___BLANK___') {
+          if (!blankOpts || blankOpts.state === 'empty') return `<span class="code-blank">______</span>`;
+          if (blankOpts.state === 'correct') return `<span class="code-blank filled-correct">${esc(blankOpts.chosen)}</span>`;
+          return `<span class="code-blank filled-wrong">${esc(blankOpts.chosen)}</span><span class="code-blank filled-answer">${esc(blankOpts.correct)}</span>`;
+        }
+        if (m.startsWith('//') || m.startsWith('/*')) return `<span class="tok-cmt">${m}</span>`;
+        if (m.trimStart().startsWith('#')) return `<span class="tok-pre">${m}</span>`;
+        if (m.startsWith('"') || m.startsWith("'")) return `<span class="tok-str">${m}</span>`;
+        if (/^(int|double|float|char|void|bool|short|long|unsigned|signed|const|static|size_t|string|auto|enum)$/.test(m)) return `<span class="tok-type">${m}</span>`;
+        if (/^(if|else|switch|case|default|for|while|do|break|continue|return|using|namespace|sizeof|struct|class|new|delete|true|false|NULL|nullptr)$/.test(m)) return `<span class="tok-kw">${m}</span>`;
+        if (/^(cout|cin|printf|scanf|puts|strlen|strcmp|strcpy|strcat|abs|fabs|pow|sqrt|fixed|setw|setprecision|ignore|getline|endl|std|swap|max|min)$/.test(m)) return `<span class="tok-fn">${m}</span>`;
+        return `<span class="tok-num">${m}</span>`;
+      });
+    }
+
+    function codeBlock(code, label = 'C / C++') {
+      const id = 'cb_' + Math.random().toString(36).slice(2, 9);
+      window._codeStore = window._codeStore || {};
+      window._codeStore[id] = code;
+      return `
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>${esc(label)}</span>
+            <button onclick="copyText(window._codeStore['${id}'])" style="color:var(--primary);font-weight:700;font-family:var(--font-sans);">Copy code</button>
+          </div>
+          <pre class="code-block"><code>${highlightCpp(code)}</code></pre>
+        </div>
+      `;
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Đã sao chép code!'); } catch { toast('Không thể sao chép.'); }
+      document.body.removeChild(ta);
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+    function modal({ title, message, confirmText = 'Đồng ý', onConfirm }) {
+      const ov = document.getElementById('modal-overlay');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = message;
+      document.getElementById('modal-confirm').textContent = confirmText;
+      ov.classList.remove('hidden');
+      const close = () => ov.classList.add('hidden');
+      document.getElementById('modal-cancel').onclick = close;
+      document.getElementById('modal-confirm').onclick = () => { close(); if (onConfirm) onConfirm(); };
+    }
+    const diffLabel = d => d === 'easy' ? 'Dễ' : d === 'medium' ? 'Trung bình' : 'Khó';
+    const diffCls = d => d === 'easy' ? 'badge-success' : d === 'medium' ? 'badge-warn' : 'badge-danger';
+
+    /* =========================================================================
+       2. 10 UNIFIED TOPICS (MATCHING 10 THEORY CHAPTERS 1-TO-1)
+       ========================================================================= */
+    const TOPICS = [
+      { id: 1, name: 'Kiểu dữ liệu, Biến, Hằng & ASCII', short: 'Kiểu dữ liệu & ASCII' },
+      { id: 2, name: 'Toán tử, Biểu thức & Độ ưu tiên', short: 'Toán tử & Biểu thức' },
+      { id: 3, name: 'Nhập / Xuất chuẩn (C & C++)', short: 'Nhập / Xuất chuẩn' },
+      { id: 4, name: 'Cấu trúc rẽ nhánh (if/else, switch)', short: 'Rẽ nhánh if / switch' },
+      { id: 5, name: 'Vòng lặp (for, while, do-while)', short: 'Vòng lặp' },
+      { id: 6, name: 'Hàm, Tham trị, Tham chiếu & Phạm vi', short: 'Hàm & Tham chiếu' },
+      { id: 7, name: 'Mảng 1 chiều & Thuật toán cơ bản', short: 'Mảng 1 chiều' },
+      { id: 8, name: 'Mảng 2 chiều (Ma trận) & Chuỗi ký tự', short: 'Ma trận & Chuỗi' },
+      { id: 9, name: 'Con trỏ, Địa chỉ & Macro #define', short: 'Con trỏ & Macro' },
+      { id: 10, name: 'Đệ quy, Stack & Hệ đếm', short: 'Đệ quy & Stack' }
+    ];
+    const topicName = id => (TOPICS.find(t => t.id === id) || {}).name || '';
+
+    /* =========================================================================
+       3. QUESTION BANK: EXACTLY 500 MCQ (ID 1-500) + 100 FILL (ID 501-600)
+       ========================================================================= */
+    const QUESTIONS = [];
+    const SEEN = new Set();
+
+    function uniqOpts(correct, distractors, fb) {
+      const set = new Set([String(correct)]);
+      for (const d of distractors) {
+        if (set.size >= 4) break;
+        const s = String(d);
+        if (s && s !== 'NaN' && s !== 'undefined') set.add(s);
+      }
+      let g = 0;
+      while (set.size < 4 && g < 40) { g++; const s = String(fb(g)); if (s) set.add(s); }
+      return Array.from(set).slice(0, 4);
+    }
+
+    function addMCQ(q) {
+      const key = `${q.topic}|${q.question.trim()}|${(q.code || '').trim()}`;
+      if (SEEN.has(key)) return false;
+      const opts = q.options.map(String);
+      if (opts.length !== 4 || new Set(opts).size !== 4) return false;
+      const cv = opts[q.answer];
+      const sh = shuffleArray(opts, rng);
+      SEEN.add(key);
+      QUESTIONS.push({
+        id: QUESTIONS.length + 1, type: 'mcq', topic: q.topic,
+        subtopic: q.subtopic || null, isPdf: !!q.isPdf,
+        difficulty: q.difficulty || 'easy', question: q.question, code: q.code || '',
+        options: sh, answer: sh.indexOf(cv), explanation: q.explanation
+      });
+      return true;
+    }
+
+    function addFill(q) {
+      const opts = q.options.map(String);
+      if (opts.length !== 4 || new Set(opts).size !== 4) return false;
+      const cv = opts[q.answer];
+      const sh = shuffleArray(opts, rng);
+      QUESTIONS.push({
+        id: QUESTIONS.length + 1, type: 'fill', topic: q.topic,
+        subtopic: q.subtopic, isPdf: false,
+        difficulty: q.difficulty || 'easy', question: q.question, code: q.code,
+        options: sh, answer: sh.indexOf(cv), explanation: q.explanation
+      });
+      return true;
+    }
+
+    function fillMCQ(topicId, target, gens) {
+      let c = QUESTIONS.filter(q => q.type === 'mcq' && q.topic === topicId).length;
+      let att = 0;
+      while (c < target && att < 3500) {
+        att++;
+        const q = gens[att % gens.length]();
+        if (q && addMCQ({ ...q, topic: topicId })) c++;
+      }
+    }
+
+    function build500MCQ() {
+      // 21 valid curated HCMUTE PDF questions (Câu 12 trống trong PDF đã bỏ qua)
+      const pdf = [
+        { topic: 1, isPdf: true, difficulty: 'easy', question: '[PDF Câu 1] Xác định kiểu dữ liệu đầu ra của biểu thức a + b:', code: `int a = 3;\ndouble b = 5.0;\ncout << a + b;`, options: ['double', 'int', 'float', 'char'], answer: 0, explanation: 'a là int, b là double. C++ tự nâng kiểu sang kiểu rộng hơn là double.' },
+        { topic: 1, isPdf: true, difficulty: 'easy', question: '[PDF Câu 2] Bộ mã ASCII cơ bản có bao nhiêu ký tự?', options: ['64', '127', '128', '256'], answer: 2, explanation: 'ASCII cơ bản 7-bit có 2^7 = 128 ký tự (0..127).' },
+        { topic: 1, isPdf: true, difficulty: 'easy', question: '[PDF Câu 3] Bộ mã ASCII đầy đủ (mở rộng) có bao nhiêu ký tự?', options: ['64', '127', '128', '256'], answer: 3, explanation: 'ASCII mở rộng 8-bit có 2^8 = 256 ký tự (0..255).' },
+        { topic: 1, isPdf: true, difficulty: 'medium', question: '[PDF Câu 4] Kiểu dữ liệu nhỏ nhất lưu trữ giá trị 32768 (theo đề thi cũ 16-bit):', options: ['int', 'float', 'long', 'double'], answer: 2, explanation: 'Theo Turbo C 16-bit, int là 2 byte [-32768, 32767] không chứa được 32768 -> long (4 byte). Lưu ý: trên GCC/MSVC 32/64-bit hiện đại, int là 4 byte nên vẫn chứa được.' },
+        { topic: 2, isPdf: true, difficulty: 'easy', question: '[PDF Câu 5] Operator nào sau đây KHÔNG tồn tại trong C/C++?', options: ['>=', '<=', '∞', '!='], answer: 2, explanation: 'C/C++ có >=, <=, != nhưng không có ký hiệu toán học ∞.' },
+        { topic: 2, isPdf: true, difficulty: 'medium', question: '[PDF Câu 6] Tìm output của chương trình (đã chuẩn hóa lỗi OCR):', code: `#include <stdio.h>\nint main() {\n  char c = 'c';\n  printf("%c\\n", c++);\n  printf("%c", ++c);\n}`, options: ['de', 'ce', 'dd', 'cd'], answer: 1, explanation: "c++ in 'c' trước rồi tăng lên 'd'; ++c tăng từ 'd' lên 'e' rồi in 'e' -> ce." },
+        { topic: 2, isPdf: true, difficulty: 'hard', question: '[PDF Câu 7] Tìm output của chương trình (theo đáp án đề mẫu HCMUTE):', code: `#include <stdio.h>\nint main() {\n  int a = 2, b = 3;\n  a = a + b - (b = a);\n  printf("%d, %d", a, b);\n}`, options: ['2, 2', '2, 3', '3, 2', '3, 3'], answer: 2, explanation: 'Mẹo hoán đổi: a+b=5, gán b=a=2, a=5-2=3 -> "3, 2". Lưu ý chuẩn C/C++: đây là Undefined Behavior (UB) vì vừa đọc vừa ghi b trong cùng biểu thức.' },
+        { topic: 4, isPdf: true, difficulty: 'easy', question: '[PDF Câu 8] Tìm output của chương trình sau:', code: `int main() {\n  int y = 10, z = y;\n  int x = z - 3;\n  if (x > 8) printf("MIT FIT");\n  else printf("MIT 2025");\n}`, options: ['MIT 2025', 'MIT FIT', '"MIT 2025"', '"MIT FIT"'], answer: 0, explanation: 'x = 7. Vì 7 > 8 sai nên chạy else, in ra MIT 2025 (không có dấu ngoặc kép).' },
+        { topic: 2, isPdf: true, difficulty: 'easy', question: '[PDF Câu 9] Trong C++, phép toán so sánh nào KHÔNG tồn tại?', options: ['>=', '<=', '<>', '!='], answer: 2, explanation: 'Toán tử khác nhau trong C++ là !=, không tồn tại <>.' },
+        { topic: 2, isPdf: true, difficulty: 'easy', question: '[PDF Câu 10] Tìm output của đoạn code sau:', code: `int a, b;\na = -7 + (b = 5);\ncout << abs(a);`, options: ['7', '2', '-2', 'Error'], answer: 1, explanation: '(b=5) trả về 5 -> a = -2 -> abs(-2) = 2.' },
+        { topic: 4, isPdf: true, difficulty: 'easy', question: '[PDF Câu 11] Tìm output của chương trình sau:', code: `#include <stdio.h>\nint main() {\n  float t = 2;\n  switch (t) {\n    case 2: printf("Hi");\n    default: printf("Hello");\n  }\n}`, options: ['Hi', 'Hello', 'HiHello', 'Error'], answer: 3, explanation: 'switch(...) chỉ chấp nhận kiểu số nguyên, KHÔNG chấp nhận float/double -> lỗi biên dịch (Error).' },
+        { topic: 7, isPdf: true, difficulty: 'medium', question: '[PDF Câu 13] Tìm output (đã sửa dấu } cuối main):', code: `#include <stdio.h>\nint main() {\n  int a[5] = {5, 1, 15, 20, 25};\n  int i = ++a[1];\n  int j = a[1]++;\n  int m = a[i++];\n  printf("%d, %d, %d", i, j, m);\n  return 0;\n}`, options: ['6, 7, 8', '4, 5, 6', '3, 2, 15', '2, 3, 4'], answer: 2, explanation: 'i = 2 (a[1]=2); j = 2 (a[1]=3); m = a[2] = 15 (i=3) -> 3, 2, 15.' },
+        { topic: 5, isPdf: true, difficulty: 'easy', question: '[PDF Câu 14] Tìm output của vòng lặp sau:', code: `for (int i = 5, j = 1; i > j; i--, ++j) {\n  printf("%d %d\\n", i, j);\n}`, options: ['5 1 / 4 2', '5 2 / 4 2', 'Compile error', '4 2'], answer: 0, explanation: 'Lượt 1: (5,1) -> 5 1. Lượt 2: (4,2) -> 4 2. Lượt 3: (3,3) dừng.' },
+        { topic: 8, isPdf: true, difficulty: 'medium', question: '[PDF Câu 15] Tìm output của đoạn code mảng 2 chiều sau:', code: `int m[2][2] = {{3, 5}, {6, 8}};\nfor (int i = 1; i > -1; i--)\n  for (int j = 1; j > -1; j--)\n    cout << m[j][i];`, options: ['6385', '8653', '6835', '8563'], answer: 3, explanation: 'Chú ý in m[j][i] (đảo dòng cột): m[1][1]=8, m[0][1]=5, m[1][0]=6, m[0][0]=3 -> 8563.' },
+        { topic: 10, isPdf: true, difficulty: 'medium', question: '[PDF Câu 16] Dùng STACK lưu số nhị phân của 215 (số bên trái vào trước):', options: ['11001110', '11101011', '10111101', '11110011'], answer: 1, explanation: 'Chia liên tiếp 215 cho 2 lấy dư: 1,1,1,0,1,0,1,1 -> thứ tự đẩy vào stack là 11101011 (khi pop ra theo LIFO sẽ được 11010111).' },
+        { topic: 9, isPdf: true, difficulty: 'medium', question: '[PDF Câu 17] Nếu mảng bắt đầu tại địa chỉ 1200 (đã sửa dấu }):', code: `int arr[] = {2, 3, 4, 1, 6};\nprintf("%u, %u, %u", arr, &arr[0], &arr);`, options: ['1300, 1200, 1500', '1200, 1200, 1200', '1300, 1400, 1500', '1200, 1200, 1300'], answer: 1, explanation: 'Cả 3 biểu thức arr, &arr[0], &arr đều trỏ về địa chỉ bắt đầu 1200 (dù kiểu khác nhau).' },
+        { topic: 9, isPdf: true, difficulty: 'hard', question: '[PDF Câu 18] Tìm output (đã chuẩn hóa OCR: ++i và k):', code: `#define MAN(x, y) ((x) > (y)) ? (x) : (y);\nint main() {\n  int i = 10, j = 5, k = 0;\n  k = MAN(++i, j++);\n  printf("%d, %d, %d", i, j, k);\n}`, options: ['12, 6, 12', '12, 5, 11', '11, 5, 12', '11, 6, 11'], answer: 0, explanation: 'Macro mở rộng thành k = ((++i)>(j++))?(++i):(j++);;. So sánh 11 > 5 (j thành 6) đúng -> chạy nhánh đúng ++i -> i=12, k=12.' },
+        { topic: 7, isPdf: true, difficulty: 'medium', question: '[PDF Câu 19] Tìm output (đã chuẩn hóa OCR 10, 20, 30):', code: `void f(int a[]) { for (int i = 0; i < 3; i++) a[i]++; }\nint main() {\n  int a[] = {10, 20, 30};\n  f(a);\n  for (int i = 0; i < 3; ++i) printf("%d ", ++a[i]);\n}`, options: ['10 20 30', '11 21 31', '12 22 32', '13 23 33'], answer: 2, explanation: 'Truyền mảng là truyền địa chỉ: f(a) đổi thành {11,21,31}, main in ++a[i] -> 12 22 32.' },
+        { topic: 6, isPdf: true, difficulty: 'easy', question: '[PDF Câu 20] Tìm output của chương trình sau:', code: `void f(int a, int b) { int t = a; a = b; b = t; }\nint main() {\n  int x = 3, y = 5;\n  f(x, y);\n  cout << x << y;\n}`, options: ['35', '53', '33', '55'], answer: 0, explanation: 'Hàm f truyền tham trị (không có &) nên x, y ngoài main không đổi -> 35.' },
+        { topic: 6, isPdf: true, difficulty: 'easy', question: '[PDF Câu 21] Tìm output của chương trình sau:', code: `void f(int a, int b) { int t = a; a = b; b = t; }\nint main() {\n  int x = 3, y = 5;\n  f(y, x);\n  cout << x << y;\n}`, options: ['35', '53', '33', '55'], answer: 0, explanation: 'Tương tự câu 20, truyền tham trị nên x, y ngoài main giữ nguyên -> 35.' },
+        { topic: 10, isPdf: true, difficulty: 'medium', question: '[PDF Câu 22] Tìm output của hàm đệ quy sau:', code: `void F(unsigned N, unsigned h) {\n  if (N) F(N / h, h);\n  if (N) printf("%X", N % h);\n}\nint main() { F(10, 2); }`, options: ['1010', '1001', '1100', 'Không in ra gì cả'], answer: 0, explanation: 'Đệ quy đổi 10 sang hệ nhị phân (cơ số 2) khi quay lui -> 1010.' }
+      ];
+      pdf.forEach(addMCQ);
+
+      // Fill exact counts to reach 500 MCQ (50 per topic)
+      fillMCQ(1, 50, [
+        () => { const b = pick(['A','B','C','D','E','a','b','c','d']); const k = randInt(1, 18); const c = b.charCodeAt(0) + k; const r = String.fromCharCode(c); return { difficulty: 'easy', question: 'Đoạn code in ra ký tự nào?', code: `char c = '${b}' + ${k};\ncout << c;`, options: uniqOpts(r, [String.fromCharCode(c+1), String.fromCharCode(c-1), c], g => String.fromCharCode(c+g+1)), answer: 0, explanation: `'${b}' có mã ${b.charCodeAt(0)}, cộng ${k} = ${c} ('${r}').` }; },
+        () => { const d = randInt(0, 9), add = randInt(1, 6); return { difficulty: 'easy', question: 'Kết quả in ra là:', code: `char c = '${d}';\ncout << (c - '0') + ${add};`, options: uniqOpts(d+add, [48+d+add, d+add+1, d], g => d+add+g+2), answer: 0, explanation: `'${d}' - '0' = ${d}; + ${add} = ${d+add}.` }; },
+        () => { const [t1, t2, ans] = pick([['int','double','double'],['int','float','float'],['char','int','int'],['short','long long','long long'],['float','double','double'],['char','char','int']]); const op = pick(['+','-','*']); return { difficulty: 'medium', question: `Kiểu dữ liệu của biểu thức (a ${op} b) là:`, code: `${t1} a = ${randInt(1,9)};\n${t2} b = ${randInt(1,9)};`, options: uniqOpts(ans, ['int','double','float','char','long long'], () => 'short'), answer: 0, explanation: `Quy tắc nâng kiểu số học: (${t1} ${op} ${t2}) -> ${ans}.` }; }
+      ]);
+      fillMCQ(2, 50, [
+        () => { const a = randInt(7, 45), b = randInt(2, 9), c = randInt(1, 6); const r = (a % b) * c + Math.floor(a / b); return { difficulty: 'easy', question: 'Tìm output:', code: `int a = ${a}, b = ${b}, c = ${c};\ncout << (a % b) * c + a / b;`, options: uniqOpts(r, [r+1, r-1, r+c], g => r+g*2), answer: 0, explanation: `a%b=${a%b}, a/b=${Math.floor(a/b)} -> kết quả ${r}.` }; },
+        () => { let a = randInt(2, 15), b = randInt(2, 15); const ia = a, ib = b; const r = (++a) + (b++); const out = `${r}, ${a}, ${b}`; return { difficulty: 'medium', question: 'Tìm output (2 biến độc lập, không UB):', code: `int a = ${ia}, b = ${ib};\nint r = (++a) + (b++);\nprintf("%d, %d, %d", r, a, b);`, options: uniqOpts(out, [`${ia+ib}, ${a}, ${b}`, `${ia+ib+2}, ${a}, ${b}`, `${r}, ${ia}, ${ib}`], g => `${r+g}, ${a}, ${b}`), answer: 0, explanation: `++a = ${a}, b++ dùng ${ib} rồi tăng thành ${b}, r = ${r}.` }; },
+        () => { const a = randInt(1, 15), b = randInt(1, 15), op = pick(['&','|','^']); const r = op==='&'?a&b:op==='|'?a|b:a^b; return { difficulty: 'hard', question: 'Kết quả phép toán bitwise:', code: `cout << (${a} ${op} ${b});`, options: uniqOpts(r, [a&b, a|b, a^b, a+b], g => r+g+1), answer: 0, explanation: `${a} ${op} ${b} = ${r}.` }; }
+      ]);
+      fillMCQ(3, 50, [
+        () => { const [t, spec] = pick([['int','%d'],['unsigned int','%u'],['float','%f'],['double','%lf'],['char','%c'],['long long','%lld'],['chuỗi C','%s']]); return { difficulty: 'easy', question: `Đặc tả đúng trong scanf cho kiểu ${t} (mẫu #${randInt(1,999)}):`, options: uniqOpts(spec, ['%d','%f','%lf','%c','%s','%x'], () => '%p'), answer: 0, explanation: `Trong scanf, kiểu ${t} dùng đặc tả ${spec}.` }; },
+        () => { const n = randInt(10, 255), up = rng() > 0.5; const ans = n.toString(16)[up?'toUpperCase':'toLowerCase'](); return { difficulty: 'medium', question: 'Kết quả in ra của lệnh printf sau:', code: `printf("${up?'%X':'%x'}", ${n});`, options: uniqOpts(ans, [String(n), n.toString(8), (n+1).toString(16).toUpperCase()], g => (n+g+2).toString(16)), answer: 0, explanation: `${up?'%X':'%x'} in số hệ 16 -> ${ans}.` }; },
+        () => { const v = randInt(1, 99), w = randInt(3, 6); const out = String(v).padStart(w, '0'); return { difficulty: 'medium', question: 'Kết quả in ra với định dạng độ rộng:', code: `printf("%0${w}d", ${v});`, options: uniqOpts(out, [String(v), String(v).padEnd(w,'0'), '0'+out], g => out+g), answer: 0, explanation: `%0${w}d in tối thiểu ${w} chữ số, bù số 0 bên trái -> ${out}.` }; }
+      ]);
+      fillMCQ(4, 50, [
+        () => { const x = randInt(1, 25), t1 = randInt(5, 11), t2 = randInt(12, 19); const o = x<t1?'A':x<=t2?'B':'C'; return { difficulty: 'easy', question: 'Đoạn code in ra gì?', code: `int x = ${x};\nif (x < ${t1}) cout << "A";\nelse if (x <= ${t2}) cout << "B";\nelse cout << "C";`, options: ['A','B','C','Error'], answer: ['A','B','C'].indexOf(o), explanation: `Với x=${x} -> nhánh ${o}.` }; },
+        () => { const n = randInt(1, 4), br = randInt(n, 4), hb = rng() > 0.35; let o = ''; for (let k=n;k<=4;k++){o+=k; if(hb&&k===br)break;} if(!hb)o+='D'; return { difficulty: 'medium', question: 'Tìm output (chú ý fall-through):', code: `switch (${n}) {\n  case 1: cout << "1";${hb&&br===1?' break;':''}\n  case 2: cout << "2";${hb&&br===2?' break;':''}\n  case 3: cout << "3";${hb&&br===3?' break;':''}\n  case 4: cout << "4";${hb&&br===4?' break;':''}\n  default: cout << "D";\n}`, options: uniqOpts(o, [String(n), o+'D', 'D', '1234D'], g => o+g), answer: 0, explanation: `Chạy từ case ${n} tới khi gặp break/hết switch -> "${o}".` }; }
+      ]);
+      fillMCQ(5, 50, [
+        () => { const st = randInt(0, 4), en = randInt(9, 20), sp = randInt(2, 4); let s = 0; for(let i=st;i<en;i+=sp) s+=i; return { difficulty: 'easy', question: 'Tìm output của vòng lặp for:', code: `int s = 0;\nfor (int i = ${st}; i < ${en}; i += ${sp}) s += i;\ncout << s;`, options: uniqOpts(s, [s+sp, s-st, s+en], g => s+g*2), answer: 0, explanation: `Tổng từ ${st} đến <${en} bước ${sp} = ${s}.` }; },
+        () => { const n = randInt(5, 14), sk = randInt(2, 4); let s = 0; for(let i=1;i<=n;i++){ if(i%sk===0)continue; s+=i;} return { difficulty: 'medium', question: 'Tìm output của vòng lặp có continue:', code: `int s = 0;\nfor (int i = 1; i <= ${n}; i++) {\n  if (i % ${sk} == 0) continue;\n  s += i;\n}\ncout << s;`, options: uniqOpts(s, [s+sk, s-1, n*(n+1)/2], g => s+g+2), answer: 0, explanation: `Bỏ qua bội số của ${sk} -> s = ${s}.` }; },
+        () => { const hi = randInt(7, 16), lo = randInt(0, 3); let i=hi,j=lo,c=0; while(i>j){i--;j++;c++;} return { difficulty: 'medium', question: 'Vòng lặp chạy bao nhiêu lần?', code: `int i = ${hi}, j = ${lo}, cnt = 0;\nwhile (i > j) { i--; j++; cnt++; }\ncout << cnt;`, options: uniqOpts(c, [c+1, c-1, hi-lo], g => c+g+1), answer: 0, explanation: `Mỗi lượt khoảng cách giảm 2 -> ${c} lần.` }; }
+      ]);
+      fillMCQ(6, 50, [
+        () => { const x = randInt(2, 12), y = randInt(10, 25), rA = rng()>0.5, rB = rng()>0.5; const ox = rA?x+5:x, oy = rB?y*2:y; const o = `${ox}, ${oy}`; return { difficulty: 'medium', question: 'Tìm output truyền tham trị / tham chiếu:', code: `void f(int ${rA?'&':''}a, int ${rB?'&':''}b) { a += 5; b *= 2; }\nint main() {\n  int x = ${x}, y = ${y};\n  f(x, y);\n  printf("%d, %d", x, y);\n}`, options: uniqOpts(o, [`${x}, ${y}`, `${x+5}, ${y*2}`, `${x+5}, ${y}`], g => `${ox+g}, ${oy}`), answer: 0, explanation: `Tham số có & sửa biến gốc, không có & là tham trị -> ${o}.` }; },
+        () => { const k = randInt(2, 6), add = randInt(1, 5); const ans = add * k; return { difficulty: 'hard', question: 'Tìm output với biến static trong hàm:', code: `int f() {\n  static int c = 0;\n  c += ${add};\n  return c;\n}\nint main() {\n  int r = 0;\n  for (int i = 0; i < ${k}; i++) r = f();\n  cout << r;\n}`, options: uniqOpts(ans, [add, ans+add, k], g => ans+g+1), answer: 0, explanation: `Biến static giữ giá trị giữa các lần gọi -> sau ${k} lần r = ${ans}.` }; }
+      ]);
+      fillMCQ(7, 50, [
+        () => { const a = Array.from({length:5}, () => randInt(1,20)); const mode = pick(['sumEven','max','min']); const ans = mode==='sumEven'?a.filter(v=>v%2===0).reduce((s,v)=>s+v,0):mode==='max'?Math.max(...a):Math.min(...a); const st = mode==='sumEven'?'if (a[i] % 2 == 0) r += a[i];':mode==='max'?'if (a[i] > r) r = a[i];':'if (a[i] < r) r = a[i];'; const init = mode==='sumEven'?'0':'a[0]'; return { difficulty: 'easy', question: 'Tìm output duyệt mảng 1 chiều:', code: `int a[5] = {${a.join(', ')}};\nint r = ${init};\nfor (int i = 0; i < 5; i++) ${st}\ncout << r;`, options: uniqOpts(ans, [ans+1, ans-1, a[0]], g => ans+g+2), answer: 0, explanation: `Kết quả trên {${a.join(', ')}} là ${ans}.` }; },
+        () => { const a = [randInt(1,6), randInt(1,5), randInt(10,30), randInt(10,30)]; const o1=a[1], i=++a[1], j=a[1]++, m=a[i%4]; const out=`${i}, ${j}, ${m}`; return { difficulty: 'medium', question: 'Tìm output:', code: `int a[4] = {${a[0]}, ${o1}, ${a[2]}, ${a[3]}};\nint i = ++a[1], j = a[1]++, m = a[i % 4];\nprintf("%d, %d, %d", i, j, m);`, options: uniqOpts(out, [`${o1}, ${j}, ${m}`, `${i+1}, ${j}, ${m}`, `${i}, ${j+1}, ${a[0]}`], g => `${i}, ${j}, ${m+g}`), answer: 0, explanation: `i=${i}, j=${j}, m=a[${i%4}]=${m}.` }; }
+      ]);
+      fillMCQ(8, 50, [
+        () => { const m = [[randInt(1,9),randInt(1,9)],[randInt(1,9),randInt(1,9)]]; const o = `${m[1][1]}${m[0][1]}${m[1][0]}${m[0][0]}`; return { difficulty: 'medium', question: 'Tìm output (chú ý đảo dòng cột m[j][i]):', code: `int m[2][2] = {{${m[0][0]}, ${m[0][1]}}, {${m[1][0]}, ${m[1][1]}}};\nfor (int i = 1; i >= 0; i--)\n  for (int j = 1; j >= 0; j--)\n    cout << m[j][i];`, options: uniqOpts(o, [`${m[1][1]}${m[1][0]}${m[0][1]}${m[0][0]}`, `${m[0][0]}${m[0][1]}${m[1][0]}${m[1][1]}`, `${m[0][0]}${m[1][0]}${m[0][1]}${m[1][1]}`], g => String(1000+g)), answer: 0, explanation: `In m[1][1], m[0][1], m[1][0], m[0][0] -> ${o}.` }; },
+        () => { const w = pick(['HCMUTE','LAPTRINH','POINTER','STRING','MATRIX','VECTOR','CODING','STRUCT','CYBER','ARRAY']); const cut = randInt(1, w.length-1); const r = w.slice(0, cut); return { difficulty: 'easy', question: 'Đoạn code chuỗi C sau in ra gì?', code: `char s[] = "${w}";\ns[${cut}] = '\\0';\ncout << s;`, options: uniqOpts(r, [w, w.slice(0,cut+1), w.slice(cut)], g => r+g), answer: 0, explanation: `Ký tự '\\0' kết thúc chuỗi ngay tại chỉ số ${cut} -> "${r}".` }; }
+      ]);
+      fillMCQ(9, 50, [
+        () => { const [tn, sz] = pick([['char',1],['short',2],['int',4],['double',8]]); const base = pick([1000,1200,2000,3000,4000]); const k = randInt(1,8), ans = base + k*sz; return { difficulty: 'easy', question: `Nếu sizeof(${tn})=${sz} và arr=${base}, địa chỉ (arr + ${k}) là:`, options: uniqOpts(ans, [base+k, base+k*4, base+(k+1)*sz], g => ans+g*sz), answer: 0, explanation: `${base} + ${k} * ${sz} = ${ans}.` }; },
+        () => { const a = randInt(1,7), b = randInt(1,7); const w = a + b*a + b; return { difficulty: 'medium', question: 'Bẫy thiếu ngoặc trong Macro! Output là:', code: `#define SQ(x) x * x\ncout << SQ(${a} + ${b});`, options: uniqOpts(w, [(a+b)*(a+b), a*a+b*b, a+b], g => w+g+1), answer: 0, explanation: `Mở rộng thành ${a} + ${b} * ${a} + ${b} = ${w}.` }; },
+        () => { const i0 = randInt(6,16), j0 = randInt(1,5); const out = `${i0+2}, ${j0+1}, ${i0+2}`; return { difficulty: 'hard', question: 'Tìm output Macro MAN:', code: `#define MAN(x, y) ((x) > (y)) ? (x) : (y)\nint i = ${i0}, j = ${j0};\nint k = MAN(++i, j++);\nprintf("%d, %d, %d", i, j, k);`, options: uniqOpts(out, [`${i0+1}, ${j0+1}, ${i0+1}`, `${i0+2}, ${j0}, ${i0+1}`, `${i0+1}, ${j0}, ${i0+2}`], g => `${i0+2}, ${j0+1}, ${i0+2+g}`), answer: 0, explanation: `i tăng 2 lần (điều kiện + nhánh đúng), j tăng 1 lần -> ${out}.` }; }
+      ]);
+      fillMCQ(10, 50, [
+        () => { const n = randInt(8, 35), h = pick([2,8,16]); const ans = n.toString(h).toUpperCase(); return { difficulty: 'medium', question: 'Output hàm đệ quy đổi cơ số:', code: `void F(unsigned N, unsigned h) {\n  if (N) F(N / h, h);\n  if (N) printf("%X", N % h);\n}\nint main() { F(${n}, ${h}); }`, options: uniqOpts(ans, [ans.split('').reverse().join(''), n.toString(2), (n+1).toString(h).toUpperCase()], g => (n+g+2).toString(h).toUpperCase()), answer: 0, explanation: `Đổi ${n} sang hệ ${h} -> ${ans}.` }; },
+        () => { const n = randInt(16, 250), b = pick([2,8,16]); const ans = n.toString(b).toUpperCase(); return { difficulty: 'easy', question: `Đổi ${n} (hệ 10) sang hệ ${b}:`, options: uniqOpts(ans, [(n+1).toString(b).toUpperCase(), (n-1).toString(b).toUpperCase(), (n^2).toString(b).toUpperCase()], g => (n+g+2).toString(b).toUpperCase()), answer: 0, explanation: `Chia liên tiếp ${n} cho ${b}, đọc ngược số dư -> ${ans}.` }; },
+        () => { const n = randInt(32, 240); const bin = n.toString(2), push = bin.split('').reverse().join(''); return { difficulty: 'medium', question: `Dùng STACK lưu số dư đổi ${n} sang nhị phân (số tính trước vào trước), thứ tự đẩy vào là:`, options: uniqOpts(push, [bin, (n+1).toString(2), (n-1).toString(2)], g => (n+g+2).toString(2)), answer: 0, explanation: `Nhị phân đúng là ${bin}; thứ tự push vào đáy->đỉnh là ${push}.` }; }
+      ]);
+    }
+
+    function build100Fill() {
+      // Exact 8 subtopics: 12 + 14 + 16 + 16 + 10 + 12 + 10 + 10 = 100
+      const G = [
+        // 1. 12 câu: Kiểu dữ liệu, ép kiểu & Nhập/Xuất (topic 1 & 3)
+        [1, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Chọn đặc tả đúng nhập double x:', `double x;\nscanf("___BLANK___", &x);`, ['%lf','%f','%d','%ld'], 'scanf với double bắt buộc dùng %lf.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Truyền địa chỉ biến n vào scanf:', `int n;\nscanf("%d", ___BLANK___);`, ['&n','n','*n','n&'], 'scanf cần địa chỉ biến (&n).'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Bỏ qua ký tự Enter sót lại khi scanf ký tự:', `scanf("%d", &n);\nscanf("___BLANK___", &ch);`, [' %c','%c','%s','\\n%c'], 'Khoảng trắng trước %c giúp bỏ qua whitespace/Enter.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'In số nguyên không dấu hệ 16 viết HOA:', `printf("___BLANK___", 255);`, ['%X','%d','%u','%o'], '%X in hex viết HOA (FF).'],
+        [1, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'In kiểu long long trong C:', `printf("___BLANK___", total);`, ['%lld','%d','%f','%ld'], 'long long dùng %lld.'],
+        [1, 1, 'Kiểu dữ liệu & Nhập/Xuất', 'Lấy kích thước byte của kiểu int:', `int sz = ___BLANK___(int);`, ['sizeof','length','size','typeof'], 'sizeof trả về kích thước byte.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Xóa \\n còn sót sau cin >> n:', `cin >> n;\n___BLANK___\ncin.getline(s, 100);`, ['cin.ignore();','cin.clear();','cin.get(s);','fflush(cin);'], 'cin.ignore() bỏ qua ký tự Enter sót lại.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Đọc cả dòng tối đa 99 ký tự vào mảng s:', `char s[100];\n___BLANK___;`, ['cin.getline(s, 100)','cin >> s','getline(100, s)','cin.get()'], 'cin.getline(s, 100) đọc cả khoảng trắng.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'In số thực x với đúng 2 số thập phân:', `cout << ___BLANK___ << x;`, ['fixed << setprecision(2)','setprecision(2)','fixed(2)','round(2)'], 'Kết hợp fixed << setprecision(2).'],
+        [1, 1, 'Kiểu dữ liệu & Nhập/Xuất', 'Ép kiểu để phép chia số nguyên thành thực:', `double kq = ___BLANK___ / b;`, ['(double)a','double(a, b)','(int)a','a.0'], 'Ép (double)a trước khi chia.'],
+        [1, 1, 'Kiểu dữ liệu & Nhập/Xuất', 'Khai báo hằng số PI không đổi:', `___BLANK___ double PI = 3.14159;`, ['const','static','final','define'], 'const khai báo hằng số có kiểu.'],
+        [3, 3, 'Kiểu dữ liệu & Nhập/Xuất', 'Thư viện cho sqrt, pow, fabs trong C++:', `___BLANK___\ncout << sqrt(16);`, ['#include <cmath>','#include <stdio.h>','#include <cstring>','#include <iomanip>'], '<cmath> chứa các hàm toán học.'],
+
+        // 2. 14 câu: Toán tử, điều kiện & if/else, switch-case (topic 2 & 4)
+        [2, 2, 'Toán tử, if/else & switch', 'So sánh bằng trong C/C++:', `if (x ___BLANK___ 10) cout << "OK";`, ['==','=','===',':='], '== là so sánh bằng; = là gán.'],
+        [2, 2, 'Toán tử, if/else & switch', 'So sánh khác 0:', `if (a ___BLANK___ 0) cout << "Khac 0";`, ['!=','<>','!==','=/='], 'C/C++ dùng !=.'],
+        [4, 2, 'Toán tử, if/else & switch', 'Kiểm tra x trong đoạn [1, 10]:', `if (x >= 1 ___BLANK___ x <= 10) cout << "OK";`, ['&&','||','&','and_or'], 'Dùng AND logic &&.'],
+        [4, 2, 'Toán tử, if/else & switch', 'Điều kiện năm nhuận:', `if ((y % 4 == 0 && y % 100 != 0) ___BLANK___ y % 400 == 0)`, ['||','&&','|','!='], 'Nối 2 trường hợp bằng OR logic ||.'],
+        [2, 2, 'Toán tử, if/else & switch', 'Phủ định biến bool ok:', `if (___BLANK___) cout << "Chua OK";`, ['!ok','ok == true','~ok','not_ok'], '!ok phủ định logic bool.'],
+        [2, 2, 'Toán tử, if/else & switch', 'Kiểm tra n chẵn:', `if (n ___BLANK___ 2 == 0) cout << "Chan";`, ['%','/','//','mod'], '% là phép chia lấy dư.'],
+        [4, 4, 'Toán tử, if/else & switch', 'Hoàn thiện lệnh switch:', `char op = '+';\n___BLANK___ {\n  case '+': break;\n}`, ['switch (op)','switch [op]','case (op)','if (op)'], 'Biểu thức switch đặt trong ngoặc tròn.'],
+        [4, 4, 'Toán tử, if/else & switch', 'Ngăn trôi nhánh (fall-through):', `case 1: cout << "Mot"; ___BLANK___\ncase 2: cout << "Hai"; break;`, ['break;','continue;','stop;','exit;'], 'break; thoát khỏi switch.'],
+        [4, 4, 'Toán tử, if/else & switch', 'Nhánh mặc định trong switch:', `___BLANK___ cout << "Khac";`, ['default:','else:','otherwise:','other:'], 'default: bắt các giá trị còn lại.'],
+        [2, 2, 'Toán tử, if/else & switch', 'Toán tử 3 ngôi tìm max:', `int m = (a > b) ___BLANK___ a : b;`, ['?',':','->','&&'], 'Cú pháp: đk ? đúng : sai.'],
+        [2, 2, 'Toán tử, if/else & switch', 'Gán giá trị x sau khi đã tăng 1:', `int x = 5;\nint y = ___BLANK___; // y == 6`, ['++x','x++','x + 1','x--'], 'Tiền tố ++x tăng trước rồi trả về.'],
+        [4, 4, 'Toán tử, if/else & switch', 'Điều kiện 3 cạnh tam giác:', `if (a + b > c && a + c > b ___BLANK___ b + c > a)`, ['&&','||','==','!='], 'Cần thỏa cả 3 bất đẳng thức -> &&.'],
+        [4, 4, 'Toán tử, if/else & switch', 'Phương trình bậc 2 có nghiệm thực:', `if (___BLANK__) cout << "Co nghiem";`, ['delta >= 0','delta > 1','delta == 0','delta < 0'], 'delta >= 0 gồm cả nghiệm kép.'],
+        [2, 2, 'Toán tử, if/else & switch', 'Trị tuyệt đối số thực double d:', `cout << ___BLANK___(d);`, ['fabs','abs_int','floor','ceil'], 'fabs dùng cho double/float trong <math.h>.'],
+
+        // 3. 16 câu: Vòng lặp (topic 5)
+        [5, 5, 'Vòng lặp for / while / do-while', 'Lặp nhập lại khi n <= 0:', `do { cin >> n; } while (___BLANK___);`, ['n <= 0','n > 0','n >= 0','n == 1'], 'Lặp lại khi điều kiện chưa hợp lệ còn đúng.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Cộng dồn i vào tổng s:', `for (int i = 1; i <= n; i++) ___BLANK___`, ['s += i;','s = i;','s *= i;','s++;'], 's += i cộng dồn i vào s.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Tính giai thừa n!:', `for (int i = 2; i <= n; i++) ___BLANK___`, ['fact *= i;','fact += i;','fact = i;','fact /= i;'], 'Nhân dồn từ 2 đến n.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Lấy chữ số cuối của n:', `int digit = ___BLANK___;`, ['n % 10','n / 10','n * 10','n - 10'], 'n % 10 trả về hàng đơn vị.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Bỏ chữ số cuối của n:', `while (n > 0) { cout << n % 10; ___BLANK___ }`, ['n /= 10;','n %= 10;','n -= 10;','n--;'], 'n /= 10 bỏ hàng đơn vị.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Cập nhật số đảo ngược rev:', `while (n > 0) { ___BLANK___ n /= 10; }`, ['rev = rev * 10 + n % 10;','rev = rev + n % 10;','rev = n % 10 * 10;','rev = rev / 10 + n % 10;'], 'Dịch trái rev rồi cộng n % 10.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Điều kiện lặp tối ưu kiểm tra nguyên tố:', `for (int i = 2; ___BLANK___; i++)`, ['i * i <= n','i < n / 2','i <= n','i * i < n'], 'Kiểm tra tới căn bậc 2 của n.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Thoát vòng lặp khi gặp ước:', `if (n % i == 0) { ok = false; ___BLANK___ }`, ['break;','continue;','return;','goto;'], 'break; dừng vòng lặp ngay.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Bỏ qua số lẻ sang lượt kế:', `if (i % 2 != 0) ___BLANK___\ncout << i;`, ['continue;','break;','return 0;','exit(0);'], 'continue; chuyển lượt lặp tiếp theo.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Kiểm tra n chính phương:', `int k = sqrt(n);\nif (___BLANK__) cout << "CP";`, ['k * k == n','k == n / 2','k + k == n','n % k == 1'], 'Chính phương khi k * k == n.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Điều kiện dừng vòng lặp Euclid:', `while (___BLANK___) { int t = a % b; a = b; b = t; }`, ['b != 0','a != b','b > 1','a == 0'], 'Dừng khi b == 0, kết quả là a.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Cập nhật cặp mới trong Euclid:', `while (b != 0) { int t = a % b; ___BLANK___ b = t; }`, ['a = b;','b = a;','a = t;','t = a;'], 'Gán a = b trước khi b = t.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Tính BCNN tránh tràn số:', `long long lcm = ___BLANK___;`, ['(a / gcd(a, b)) * b','(a * b) + gcd(a, b)','a % gcd(a, b) * b','gcd(a, b) / (a * b)'], 'Chia trước nhân sau giúp tránh tràn.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Cập nhật biến trong Fibonacci:', `long long c = a + b;\n___BLANK___\nb = c;`, ['a = b;','b = a;','a = c;','c = a;'], 'Lưu b cũ vào a trước khi gán b = c.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Tổng phân số 1 + 1/2 + ... + 1/n:', `double s = 0;\nfor (int i = 1; i <= n; i++) s += ___BLANK___;`, ['1.0 / i','1 / i','i / 1','1 % i'], '1.0 / i để thực hiện chia số thực.'],
+        [5, 5, 'Vòng lặp for / while / do-while', 'Kiểm tra số hoàn thiện:', `if (___BLANK__) cout << "Hoan thien";`, ['sum == n','sum == n - 1','sum > n','sum == 1'], 'Tổng ước thực sự đúng bằng n.'],
+
+        // 4. 16 câu: Hàm, Tham trị, Tham chiếu (topic 6)
+        [6, 6, 'Hàm & Tham chiếu', 'Khai báo hoán vị sửa được biến gốc:', `void swapVal(___BLANK___) { int t = a; a = b; b = t; }`, ['int &a, int &b','int a, int b','const int a, const int b','int a&, int b'], 'Truyền tham chiếu bằng dấu &.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Cập nhật số phần tử n ra ngoài main:', `void nhap(int a[], ___BLANK___) { cin >> n; }`, ['int &n','int n','float n','void n'], 'Dùng int &n để cập nhật n.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Nguyên mẫu hàm đặt trước main:', `___BLANK___\nint main() { cout << tong(2, 3); }`, ['int tong(int a, int b);','int tong(int a, int b) {}','void tong(int a, int b);','tong(a, b);'], 'Nguyên mẫu kết thúc bằng dấu ;.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Hàm không trả về giá trị:', `___BLANK___ inChao() { cout << "Hi"; }`, ['void','null','empty','int'], 'Kiểu trả về là void.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Gọi hàm truyền mảng a:', `int a[10];\nxuat(___BLANK___, 10);`, ['a','a[]','a[10]','&a[10]'], 'Chỉ truyền tên mảng a.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Trả về số lớn hơn giữa x và y:', `int lonNhat(int x, int y) { ___BLANK___ }`, ['return x > y ? x : y;','cout << x;','x = y;','break;'], 'Dùng lệnh return trả về kết quả.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Khởi tạo hàm kiểm tra chẵn trả bool:', `bool isEven(int n) { return ___BLANK___; }`, ['n % 2 == 0','n % 2 = 0','n / 2 == 0','n * 2 == 0'], 'So sánh dư 2 bằng 0.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Bảo vệ biến x không bị hàm sửa:', `void in(const int ___BLANK___) { cout << x; }`, ['&x','*x','x&','=x'], 'const int &x vừa nhanh vừa an toàn.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Biến giữ giá trị giữa các lần gọi hàm:', `___BLANK___ int dem = 0;\ndem++;`, ['static','const','extern','auto'], 'static giữ trạng thái suốt chương trình.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Khai báo tham số mặc định cho hàm:', `void in(int x ___BLANK___) { cout << x; }`, ['= 0','== 0',': 0','-> 0'], 'Tham số mặc định gán bằng =.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Không làm thay đổi mảng truyền vào hàm:', `void xem(___BLANK___ int a[], int n);`, ['const','static','volatile','void'], 'const int a[] chỉ cho phép đọc.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Hàm trả về phần nguyên chia a cho b:', `int chia(int a, int b) { if (b == 0) ___BLANK___ return a / b; }`, ['return 0;','break;','continue;','exit;'], 'Kiểm tra chia 0 trước khi chia.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Nạp chồng hàm (overloading) khác nhau về:', `int add(int a, int b);\ndouble add(___BLANK___);`, ['double a, double b','int x, int y','int a, int b','void'], 'Khác kiểu hoặc số lượng tham số.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Trả kết quả ra biến tham chiếu res:', `void tinh(int a, int b, ___BLANK___) { res = a + b; }`, ['int &res','int res','void res','res'], 'Dùng tham chiếu int &res.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Ký tự kết thúc sớm hàm void:', `void in(int n) { if (n < 0) ___BLANK___ cout << n; }`, ['return;','break;','continue;','stop;'], 'return; thoát khỏi hàm void.'],
+        [6, 6, 'Hàm & Tham chiếu', 'Truyền tham chiếu để tăng x lên 1:', `void inc(___BLANK___) { x++; }`, ['int &x','int x','const int x','double x'], 'Phải có & để sửa biến ngoài.'],
+
+        // 5. 10 câu: Mảng 1 chiều (topic 7)
+        [7, 7, 'Mảng 1 chiều', 'Khởi tạo maxVal an toàn cho mảng âm:', `int maxVal = ___BLANK___;`, ['a[0]','0','-1','a[n]'], 'Tránh sai khi toàn mảng là số âm.'],
+        [7, 7, 'Mảng 1 chiều', 'Điều kiện duyệt mảng n phần tử:', `for (int i = 0; ___BLANK___; i++) cout << a[i];`, ['i < n','i <= n','i < n - 1','i <= n + 1'], 'Chỉ số hợp lệ từ 0 đến n - 1.'],
+        [7, 7, 'Mảng 1 chiều', 'Duyệt ngược mảng từ cuối về đầu:', `for (int i = ___BLANK___; i >= 0; i--) cout << a[i];`, ['n - 1','n','0','n + 1'], 'Phần tử cuối ở chỉ số n - 1.'],
+        [7, 7, 'Mảng 1 chiều', 'Dịch PHẢI để chèn tại vị trí pos:', `for (int i = n; i > pos; i--) ___BLANK___`, ['a[i] = a[i - 1];','a[i] = a[i + 1];','a[i - 1] = a[i];','a[pos] = a[i];'], 'Chép từ trái sang phải (ngược vòng lặp).'],
+        [7, 7, 'Mảng 1 chiều', 'Dịch TRÁI để xóa tại vị trí pos:', `for (int i = pos; i < n - 1; i++) ___BLANK___`, ['a[i] = a[i + 1];','a[i] = a[i - 1];','a[i + 1] = a[i];','a[i] = 0;'], 'Ghi đè bằng phần tử kế sau.'],
+        [7, 7, 'Mảng 1 chiều', 'Hoán vị 2 phần tử khi sắp xếp:', `if (a[i] > a[j]) ___BLANK___;`, ['swap(a[i], a[j])','a[i] = a[j]','swap(i, j)','a[j] = a[i]'], 'Hoán đổi giá trị hai ô mảng.'],
+        [7, 7, 'Mảng 1 chiều', 'Kiểm tra mảng tăng chặt:', `if (___BLANK__) return false;`, ['a[i] >= a[i + 1]','a[i] < a[i + 1]','a[i] <= a[i + 1]','a[i] > a[i + 1]'], 'Vi phạm khi phần tử trước >= sau.'],
+        [7, 7, 'Mảng 1 chiều', 'Kiểm tra mảng đối xứng:', `if (___BLANK__) return false;`, ['a[i] != a[n - 1 - i]','a[i] == a[n - 1 - i]','a[i] != a[n - i]','a[i] != a[i + 1]'], 'Cặp đối xứng là i và n - 1 - i.'],
+        [7, 7, 'Mảng 1 chiều', 'Tách phần tử chẵn sang mảng b:', `if (a[i] % 2 == 0) ___BLANK___`, ['b[m++] = a[i];','b[++m] = a[i];','b[i] = a[i];','b[m] = a[m++];'], 'Ghi vào b[m] rồi tăng m.'],
+        [7, 7, 'Mảng 1 chiều', 'Duyệt các phần tử ở chỉ số chẵn:', `for (int i = 0; i < n; ___BLANK___) sum += a[i];`, ['i += 2','i++','i *= 2','i += 1'], 'Bước nhảy i += 2.'],
+
+        // 6. 12 câu: Mảng 2 chiều & Chuỗi (topic 8)
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Tham số ma trận trong hàm C/C++:', `void nhap(___BLANK___, int m, int n);`, ['int a[][100]','int a[100][]','int a[][]','int &a'], 'Bắt buộc ghi rõ số cột tối đa.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Điều kiện đường chéo CHÍNH:', `if (___BLANK__) sum += a[i][j];`, ['i == j','i + j == n - 1','i > j','i < j'], 'Chéo chính khi i == j.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Điều kiện đường chéo PHỤ:', `if (___BLANK__) sum += a[i][j];`, ['i + j == n - 1','i == j','i + j == n','i - j == n - 1'], 'Chéo phụ khi i + j == n - 1.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Ma trận chuyển vị b từ a:', `___BLANK___`, ['b[j][i] = a[i][j];','b[i][j] = a[i][j];','b[i][j] = a[j][j];','a[j][i] = b[i][j];'], 'Đổi dòng thành cột.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Điều kiện thuộc 4 cạnh biên:', `if (i == 0 || i == m - 1 || j == 0 ___BLANK___ j == n - 1)`, ['||','&&','!=','=='], 'Chỉ cần thuộc 1 cạnh biên -> ||.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Thu hẹp biên trên xoắn ốc:', `for (int i = c1; i <= c2; i++) a[h1][i] = v++;\n___BLANK___`, ['h1++;','h1--;','c1++;','c2--;'], 'Xong hàng trên h1 thì tăng h1++.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Điều kiện dừng duyệt chuỗi C:', `for (int i = 0; ___BLANK___; i++) cout << s[i];`, ["s[i] != '\\0'","s[i] != '0'","s[i] != '\\n'","s[i] != ' '"], "Chuỗi C kết thúc bằng '\\0'."],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Hàm lấy độ dài chuỗi C:', `int len = ___BLANK___(s);`, ['strlen','sizeof','length','strcnt'], 'strlen(s) trả về số ký tự trước \\0.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Sao chép chuỗi src sang dest:', `___BLANK___;`, ['strcpy(dest, src)','dest = src','strcpy(src, dest)','strcmp(dest, src)'], 'strcpy(đích, nguồn).'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'So sánh 2 chuỗi C giống nhau:', `if (___BLANK__) cout << "Bang nhau";`, ['strcmp(a, b) == 0','a == b','strcmp(a, b) == 1','strcmp(a, b) != 0'], 'strcmp trả 0 khi bằng nhau.'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Nối chuỗi s2 vào cuối s1:', `___BLANK___;`, ['strcat(s1, s2)','s1 += s2','strcat(s2, s1)','stradd(s1, s2)'], 'strcat(đích, nguồn).'],
+        [8, 8, 'Mảng 2 chiều & Chuỗi', 'Đổi chữ thường thành chữ HOA (ASCII):', `if (s[i] >= 'a' && s[i] <= 'z') ___BLANK___`, ['s[i] -= 32;','s[i] += 32;','s[i] -= 26;','s[i] = 0;'], "Khoảng cách 'a' - 'A' = 32."],
+
+        // 7. 10 câu: Con trỏ & Macro (topic 9)
+        [9, 9, 'Con trỏ & Macro', 'Khai báo con trỏ p trỏ tới x:', `int x = 10;\n___BLANK___;`, ['int *p = &x','int p = &x','int *p = x','int &p = *x'], 'Con trỏ nhận địa chỉ &x.'],
+        [9, 9, 'Con trỏ & Macro', 'Sửa giá trị x qua con trỏ p:', `___BLANK___; // x thanh 20`, ['*p = 20','p = 20','&p = 20','p* = 20'], '*p truy cập giá trị vùng nhớ.'],
+        [9, 9, 'Con trỏ & Macro', 'Con trỏ rỗng an toàn chuẩn C++11+:', `int *p = ___BLANK___;`, ['nullptr','void','empty','0x1'], 'nullptr là từ khóa chuẩn C++11+.'],
+        [9, 9, 'Con trỏ & Macro', 'Truy cập a[i] bằng con trỏ:', `cout << ___BLANK___;`, ['*(a + i)','*a + i','&(a + i)','*(a * i)'], '*(a + i) tương đương a[i].'],
+        [9, 9, 'Con trỏ & Macro', 'p là int* ở địa chỉ 1000, sau p++:', `// p == ___BLANK___`, ['1004','1001','1002','1008'], 'Nhảy đúng sizeof(int) = 4 byte.'],
+        [9, 9, 'Con trỏ & Macro', 'Cấp phát mảng động n số nguyên C++:', `___BLANK___;`, ['int *a = new int[n]','int a = new int(n)','int *a = malloc(n)','new int a[n]'], 'Cú pháp new int[n].'],
+        [9, 9, 'Con trỏ & Macro', 'Giải phóng mảng động new int[n]:', `___BLANK___;`, ['delete[] a','delete a','free(a)','clear a'], 'new[] đi đôi với delete[].'],
+        [9, 9, 'Con trỏ & Macro', 'Macro MAX bọc ngoặc an toàn:', `#define MAX(a, b) ___BLANK___`, ['(((a) > (b)) ? (a) : (b))','a > b ? a : b','((a > b) && a : b)','max(a, b);'], 'Bọc ngoặc từng tham số và toàn biểu thức.'],
+        [9, 9, 'Con trỏ & Macro', 'Địa chỉ bằng giá trị của tên mảng arr:', `// arr == ___BLANK___`, ['&arr[0]','arr[0]','&arr[1]','*arr'], 'arr suy biến thành &arr[0].'],
+        [9, 9, 'Con trỏ & Macro', 'Macro bình phương bọc ngoặc an toàn:', `#define SQ(x) ___BLANK___`, ['((x) * (x))','x * x','(x) * x','x * (x)'], 'Bọc ngoặc cả (x) lẫn toàn bộ biểu thức.'],
+
+        // 8. 10 câu: Đệ quy & Hệ đếm/Stack (topic 10)
+        [10, 10, 'Đệ quy & Hệ đếm', 'Điều kiện dừng giai thừa n!:', `long long gt(int n) {\n  ___BLANK___\n  return n * gt(n - 1);\n}`, ['if (n <= 1) return 1;','if (n == 0) return 0;','if (n < 0) return n;','if (n == 1) return n - 1;'], '0! = 1! = 1.'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Lời gọi đệ quy Fibonacci:', `return ___BLANK___;`, ['fib(n - 1) + fib(n - 2)','fib(n) + fib(n - 1)','fib(n - 1) * fib(n - 2)','fib(n - 2) - fib(n - 1)'], 'F(n) = F(n-1) + F(n-2).'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đệ quy tính tổng 1..n:', `return ___BLANK___;`, ['n + tong(n - 1)','n * tong(n - 1)','1 + tong(n - 1)','tong(n - 1)'], 'tong(n) = n + tong(n-1).'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đệ quy Euclid tìm UCLN:', `if (b == 0) return a;\nreturn ___BLANK___;`, ['gcd(b, a % b)','gcd(a, a % b)','gcd(a - b, a)','gcd(b, a / b)'], 'gcd(a, b) = gcd(b, a % b).'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đệ quy tính lũy thừa a^b:', `if (b == 0) return 1;\nreturn ___BLANK___;`, ['a * pow(a, b - 1)','b * pow(a - 1, b)','a + pow(a, b - 1)','a * pow(a, b)'], 'a^b = a * a^(b-1).'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đổi N sang nhị phân in đúng thứ tự:', `if (N == 0) return;\n___BLANK___\nprintf("%u", N % 2);`, ['toBin(N / 2);','toBin(N % 2);','toBin(N - 2);','toBin(N * 2);'], 'Gọi đệ quy trước printf.'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đếm chữ số n bằng đệ quy:', `if (n < 10) return 1;\nreturn ___BLANK___;`, ['1 + dem(n / 10)','n % 10 + dem(n / 10)','1 + dem(n - 10)','dem(n / 10)'], 'Mỗi lần bỏ 1 chữ số cộng thêm 1.'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Đẩy x vào Stack mảng tĩnh (top = -1):', `void push(int x) { ___BLANK___ }`, ['st[++top] = x;','st[top++] = x;','st[--top] = x;','st[top] = x;'], 'top=-1 nên phải ++top trước khi ghi.'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Lấy phần tử trên đỉnh Stack:', `int pop() { return ___BLANK___; }`, ['st[top--];','st[--top];','st[++top];','st[top++];'], 'Lấy st[top] trước rồi giảm top--.'],
+        [10, 10, 'Đệ quy & Hệ đếm', 'Kiểm tra Stack rỗng (top khởi tạo -1):', `bool isEmpty() { return ___BLANK___; }`, ['top == -1','top == 0','top > 0','top < -1'], 'Stack rỗng khi top == -1.']
+      ];
+
+      G.forEach(([topic, , subtopic, question, code, options, explanation]) => {
+        addFill({ topic, subtopic, difficulty: 'easy', question, code, options, answer: 0, explanation });
+      });
+    }
+
+    build500MCQ();
+    build100Fill();
+    const MCQ_TOTAL = QUESTIONS.filter(q => q.type === 'mcq').length;
+    const FILL_TOTAL = QUESTIONS.filter(q => q.type === 'fill').length;
+
+    /* =========================================================================
+       4. THEORY HANDBOOK — 11 CHAPTERS (10 TOPICS + 1 CHEATSHEET)
+       ========================================================================= */
+    const THEORY_CHAPTERS = [
+      {
+        id: 1, title: 'Chương 1: Kiểu dữ liệu, Biến, Hằng & ASCII', short: 'Kiểu dữ liệu & ASCII',
+        keywords: 'int double float char long unsigned ascii 16-bit 32-bit 64-bit 32768 const define overflow',
+        html: `
+          <p>Chương này nắm vững nền tảng lưu trữ dữ liệu trong bộ nhớ máy tính, quy tắc ép kiểu và bảng mã ASCII — phần cực kỳ hay ra câu hỏi lý thuyết mở đầu đề thi.</p>
+          <h3>1.1 Biến, Hằng số & Quy tắc đặt tên</h3>
+          <ul>
+            <li>Tên biến/hàm chỉ chứa chữ cái, chữ số, dấu gạch dưới <code>_</code>; <strong>không bắt đầu bằng chữ số</strong> và không trùng từ khóa.</li>
+            <li>Hằng số có 2 cách: <code class="inline">const double PI = 3.14;</code> (có kiểm tra kiểu, an toàn) và <code class="inline">#define PI 3.14</code> (thay thế văn bản tiền xử lý).</li>
+          </ul>
+          <h3>1.2 Ép kiểu ngầm (Promotion) & Ép kiểu tường minh</h3>
+          <p>Khi thực hiện phép toán giữa 2 kiểu khác nhau, C/C++ tự động nâng kiểu nhỏ lên kiểu rộng hơn: <code>char → short → int → long → float → double</code>.</p>
+          ${codeBlock(`int a = 3;\ndouble b = 5.0;\ncout << a + b;      // Kết quả có kiểu double (8.0)\n\nint x = 5, y = 2;\ndouble r1 = x / y;         // 2.0 (chia nguyên trước rồi mới gán!)\ndouble r2 = (double)x / y; // 2.5 (ép kiểu tường minh trước khi chia)`, 'Ví dụ ép kiểu')}
+          <div class="callout callout-trap">
+            <div class="callout-title">⚠️ Bẫy đề thi cũ (16-bit vs 32/64-bit)</div>
+            Trong đề thi cũ dựa trên Turbo C 16-bit, kiểu <code class="inline">int</code> chỉ chiếm <strong>2 byte</strong> (miền <code>-32768 .. 32767</code>), nên <strong>không chứa được 32768</strong> và phải chọn <code class="inline">long</code>. Thực tế trên GCC/MSVC 32/64-bit hiện đại, <code class="inline">int</code> chiếm <strong>4 byte</strong> (chứa tới ~2.14 tỷ).
+          </div>
+          <h3>1.3 Widget tương tác: So sánh 16-bit ↔ 32/64-bit</h3>
+          <div class="widget-box" id="widget-arch"></div>
+          <h3>1.4 Bảng mã ASCII (7-bit vs 8-bit)</h3>
+          <ul>
+            <li><strong>ASCII cơ bản (7-bit):</strong> <code>2^7 = 128</code> ký tự (mã <code>0..127</code>).</li>
+            <li><strong>ASCII đầy đủ / mở rộng (8-bit):</strong> <code>2^8 = 256</code> ký tự (mã <code>0..255</code>).</li>
+            <li>Mốc bắt buộc nhớ: <code class="inline">'0' = 48</code>, <code class="inline">'A' = 65</code>, <code class="inline">'a' = 97</code>. Khoảng cách chữ hoa ↔ thường là <strong>32</strong>.</li>
+          </ul>
+          <h3>1.5 Widget tương tác: Tra cứu nhanh Bảng mã ASCII</h3>
+          <div class="widget-box" id="widget-ascii"></div>
+        `
+      },
+      {
+        id: 2, title: 'Chương 2: Toán tử, Biểu thức & Độ ưu tiên', short: 'Toán tử & Biểu thức',
+        keywords: 'toán tử ++ -- tiền tố hậu tố bitwise && || undefined behavior ub sequence point <> ∞',
+        html: `
+          <h3>2.1 Phép chia & Toán tử không tồn tại</h3>
+          <ul>
+            <li><code class="inline">/</code> giữa 2 số nguyên là <strong>chia lấy phần nguyên</strong> (<code class="inline">7 / 2 == 3</code>).</li>
+            <li><code class="inline">%</code> <strong>chỉ dùng cho số nguyên</strong> (dùng với <code>float/double</code> sẽ lỗi biên dịch).</li>
+            <li><strong>KHÔNG tồn tại</strong> trong C/C++: <code>∞</code>, <code>&lt;&gt;</code>, <code>===</code>, <code>**</code> (lũy thừa phải dùng <code class="inline">pow(a, b)</code>).</li>
+          </ul>
+          <h3>2.2 Tiền tố <code>++i</code> vs Hậu tố <code>i++</code></h3>
+          <div class="callout callout-info">
+            <div class="callout-title">💡 Quy tắc vàng</div>
+            <code class="inline">++i</code>: <strong>Tăng trước → dùng giá trị mới sau</strong>. &nbsp;•&nbsp; <code class="inline">i++</code>: <strong>Dùng giá trị cũ trước → tăng sau</strong>.
+          </div>
+          ${codeBlock(`char c = 'c';\nprintf("%c\\n", c++); // In 'c', sau đó c thành 'd'\nprintf("%c", ++c);   // Tăng c lên 'e', rồi in 'e' -> ghép: ce`, 'Dry-run PDF Câu 6')}
+          <div class="callout callout-trap">
+            <div class="callout-title">⚠️ Cảnh báo Undefined Behavior (UB) & Sequence Point</div>
+            Trong đề mẫu có biểu thức mẹo <code class="inline">a = a + b - (b = a);</code> (đáp án đề: <code>3, 2</code>). Tuy nhiên theo chuẩn C/C++, việc vừa đọc vừa ghi biến <code class="inline">b</code> trong cùng một biểu thức không có sequence point là <strong>Undefined Behavior</strong> — kết quả có thể khác nhau tùy trình biên dịch. Tuyệt đối tránh dùng trong code thực tế!
+          </div>
+          <h3>2.3 Độ ưu tiên toán tử (từ cao → thấp)</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>Mức</th><th>Toán tử</th><th>Ghi chú</th></tr>
+            <tr><td>1</td><td><code>() [] -> .</code></td><td>Ngoặc tròn, mảng, thành viên</td></tr>
+            <tr><td>2</td><td><code>++ -- ! ~ (type) * & sizeof</code></td><td>Một ngôi (phải → trái)</td></tr>
+            <tr><td>3</td><td><code>* / %</code></td><td>Nhân, chia, chia dư</td></tr>
+            <tr><td>4</td><td><code>+ -</code></td><td>Cộng, trừ</td></tr>
+            <tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Dịch bit</td></tr>
+            <tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code> và <code>== !=</code></td><td>So sánh</td></tr>
+            <tr><td>7</td><td><code>&amp;&amp;</code> rồi tới <code>||</code></td><td>Logic ngắn mạch (short-circuit)</td></tr>
+            <tr><td>8</td><td><code>?:</code> rồi <code>= += -= *= /= %=</code></td><td>3 ngôi & gán</td></tr>
+          </table></div>
+        `
+      },
+      {
+        id: 3, title: 'Chương 3: Nhập / Xuất chuẩn (C & C++)', short: 'Nhập / Xuất chuẩn',
+        keywords: 'printf scanf cin cout %d %lf %f %X %lld cin.ignore getline fixed setprecision iomanip',
+        html: `
+          <h3>3.1 So sánh C (<code>&lt;stdio.h&gt;</code>) vs C++ (<code>&lt;iostream&gt;</code>)</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>Chức năng</th><th>Ngôn ngữ C</th><th>Ngôn ngữ C++</th></tr>
+            <tr><td>Nhập số nguyên</td><td><code>scanf("%d", &n);</code></td><td><code>cin >> n;</code></td></tr>
+            <tr><td>Nhập số thực double</td><td><code>scanf("%lf", &x);</code></td><td><code>cin >> x;</code></td></tr>
+            <tr><td>Xuất dữ liệu</td><td><code>printf("%d", n);</code></td><td><code>cout << n;</code></td></tr>
+            <tr><td>In 2 số thập phân</td><td><code>printf("%.2f", x);</code></td><td><code>cout << fixed << setprecision(2) << x;</code></td></tr>
+            <tr><td>Đọc chuỗi có dấu cách</td><td><code>fgets(s, 100, stdin);</code></td><td><code>cin.getline(s, 100);</code></td></tr>
+          </table></div>
+          <h3>3.2 Bảng đặc tả định dạng phổ biến</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>Đặc tả</th><th>Kiểu dữ liệu</th><th>Ví dụ / Lưu ý</th></tr>
+            <tr><td><code>%d</code></td><td><code>int</code>, <code>short</code></td><td>Số nguyên có dấu hệ 10</td></tr>
+            <tr><td><code>%u</code></td><td><code>unsigned int</code></td><td>Số nguyên không dấu</td></tr>
+            <tr><td><code>%lld</code></td><td><code>long long</code></td><td>Số nguyên 64-bit</td></tr>
+            <tr><td><code>%f</code> / <code>%lf</code></td><td><code>float</code> / <code>double</code></td><td>Trong <code>scanf</code>, double bắt buộc <code>%lf</code></td></tr>
+            <tr><td><code>%c</code> / <code>%s</code></td><td><code>char</code> / chuỗi C</td><td>Thêm dấu cách trước <code>" %c"</code> để bỏ Enter sót</td></tr>
+            <tr><td><code>%x</code> / <code>%X</code></td><td>Hệ 16 (hex)</td><td><code>%X</code> viết hoa A–F (vd: 255 → FF)</td></tr>
+            <tr><td><code>%p</code></td><td>Địa chỉ con trỏ</td><td>In địa chỉ bộ nhớ</td></tr>
+          </table></div>
+          <div class="callout callout-trap">
+            <div class="callout-title">⚠️ 2 lỗi nhập liệu kinh điển</div>
+            (1) Quên dấu <code class="inline">&amp;</code> trong <code class="inline">scanf("%d", n);</code> gây crash.<br/>
+            (2) Nhập số bằng <code class="inline">cin >> n;</code> rồi gọi ngay <code class="inline">cin.getline(s, 100);</code> bị trôi lệnh do sót ký tự <code>\n</code> → cần gọi <code class="inline">cin.ignore();</code> ở giữa.
+          </div>
+        `
+      },
+      {
+        id: 4, title: 'Chương 4: Cấu trúc rẽ nhánh (if/else, switch-case)', short: 'Rẽ nhánh if / switch',
+        keywords: 'if else switch case default break fall-through float error dangling else',
+        html: `
+          <h3>4.1 Cấu trúc <code>if / else if / else</code></h3>
+          <ul>
+            <li>C/C++ coi <strong>0 là sai (false)</strong>, mọi giá trị <strong>khác 0 là đúng (true)</strong>.</li>
+            <li>Coi chừng nhầm dấu gán <code class="inline">if (x = 5)</code> (luôn đúng!) thay vì <code class="inline">if (x == 5)</code>.</li>
+            <li>Coi chừng dấu chấm phẩy thừa <code class="inline">if (x > 5); cout &lt;&lt; "A";</code> (lệnh in luôn chạy).</li>
+          </ul>
+          <h3>4.2 Quy tắc bắt buộc của <code>switch-case</code></h3>
+          <div class="callout callout-trap">
+            <div class="callout-title">⚠️ Đề thi HCMUTE Câu 11: switch không nhận float/double!</div>
+            Biểu thức bên trong <code class="inline">switch (expr)</code> <strong>CHỈ</strong> chấp nhận kiểu số nguyên (<code class="inline">int</code>, <code class="inline">char</code>, <code class="inline">short</code>, <code class="inline">long</code>, <code class="inline">enum</code>). Truyền <code class="inline">float</code>, <code class="inline">double</code> hoặc chuỗi sẽ bị <strong>lỗi biên dịch (Error)</strong>.
+          </div>
+          ${codeBlock(`int n = 2;\nswitch (n) {\n  case 1: cout << "1"; break;\n  case 2: cout << "2"; // Thiếu break -> trôi xuống case 3!\n  case 3: cout << "3"; break;\n  default: cout << "D";\n}\n// Output: 23`, 'Hiện tượng Fall-through (trôi nhánh)')}
+        `
+      },
+      {
+        id: 5, title: 'Chương 5: Vòng lặp (for, while, do-while)', short: 'Vòng lặp',
+        keywords: 'for while do-while break continue tach chu so so nguyen to euclid',
+        html: `
+          <h3>5.1 Khi nào dùng loại vòng lặp nào?</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>Vòng lặp</th><th>Kiểm tra điều kiện</th><th>Ứng dụng phù hợp</th></tr>
+            <tr><td><code>for</code></td><td>Trước khi lặp</td><td>Biết trước số lần lặp, duyệt mảng</td></tr>
+            <tr><td><code>while</code></td><td>Trước khi lặp</td><td>Chưa biết trước số lần (tách chữ số, Euclid)</td></tr>
+            <tr><td><code>do-while</code></td><td>Sau khi lặp (chạy ít nhất 1 lần)</td><td>Ép người dùng nhập lại khi dữ liệu sai</td></tr>
+          </table></div>
+          <h3>5.2 Vòng lặp nhiều biến & <code>break</code> vs <code>continue</code></h3>
+          ${codeBlock(`for (int i = 5, j = 1; i > j; i--, ++j) {\n  printf("%d %d\\n", i, j);\n}\n// Lượt 1: 5 1 | Lượt 2: 4 2 | Lượt 3: (3,3) dừng!`, 'PDF Câu 14')}
+          <ul>
+            <li><code class="inline">break;</code>: Thoát ngay khỏi vòng lặp chứa nó.</li>
+            <li><code class="inline">continue;</code>: Bỏ qua phần còn lại của lượt hiện tại, nhảy thẳng sang lượt lặp kế tiếp.</li>
+          </ul>
+          <h3>5.3 Mẫu code tách chữ số kinh điển</h3>
+          ${codeBlock(`int n = 1234, rev = 0;\nwhile (n > 0) {\n  int d = n % 10;         // Tách chữ số cuối\n  rev = rev * 10 + d;     // Ghép vào số đảo ngược\n  n /= 10;                // Bỏ chữ số cuối\n}`, 'Tách & đảo ngược chữ số')}
+        `
+      },
+      {
+        id: 6, title: 'Chương 6: Hàm, Tham trị, Tham chiếu & Phạm vi', short: 'Hàm & Tham chiếu',
+        keywords: 'hàm void prototype tham trị tham chiếu & static ktnt ucln bcnn',
+        html: `
+          <h3>6.1 Truyền tham trị vs Truyền tham chiếu (<code>&amp;</code>)</h3>
+          <div class="callout callout-tip">
+            <div class="callout-title">✅ Phân biệt rõ để không bao giờ sai câu hoán vị</div>
+            <ul>
+              <li><strong>Tham trị:</strong> <code class="inline">void f(int a, int b)</code> — chỉ nhận <em>bản sao</em>. Mọi thay đổi bên trong <code>f</code> <strong>KHÔNG</strong> làm đổi biến gốc ngoài <code>main</code> (PDF Câu 20 & 21).</li>
+              <li><strong>Tham chiếu (C++):</strong> <code class="inline">void f(int &amp;a, int &amp;b)</code> — trỏ trực tiếp tới biến gốc. Sửa <code>a, b</code> là sửa thẳng <code>x, y</code> ngoài <code>main</code>.</li>
+            </ul>
+          </div>
+          <h3>6.2 Biến cục bộ, toàn cục & <code>static</code></h3>
+          <p>Biến <code class="inline">static</code> bên trong hàm chỉ khởi tạo <strong>1 lần duy nhất</strong> và <strong>giữ nguyên giá trị</strong> giữa các lần gọi hàm.</p>
+          <h3>6.3 Bộ hàm mẫu kinh điển</h3>
+          ${codeBlock(`bool ktnt(int n) {\n  if (n < 2) return false;\n  for (int i = 2; i * i <= n; i++)\n    if (n % i == 0) return false;\n  return true;\n}\n\nint ucln(int a, int b) {\n  while (b != 0) { int t = a % b; a = b; b = t; }\n  return a;\n}\n\nvoid hoanVi(int &a, int &b) { int t = a; a = b; b = t; }`, 'Các hàm nền tảng thi cuối kỳ')}
+        `
+      },
+      {
+        id: 7, title: 'Chương 7: Mảng 1 chiều & Thuật toán cơ bản', short: 'Mảng 1 chiều',
+        keywords: 'mảng 1 chiều arr[n] thêm xóa chèn sort interchange selection',
+        html: `
+          <h3>7.1 Đặc điểm quan trọng của mảng 1 chiều</h3>
+          <ul>
+            <li>Chỉ số luôn bắt đầu từ <code class="inline">0</code> đến <code class="inline">n - 1</code>. Truy cập <code>a[n]</code> là lỗi <em>out-of-bounds</em>.</li>
+            <li>Khi truyền mảng vào hàm <code class="inline">void f(int a[])</code>, C/C++ truyền <strong>địa chỉ bắt đầu</strong> nên sửa <code>a[i]</code> trong hàm là sửa trực tiếp mảng gốc (PDF Câu 19).</li>
+          </ul>
+          <h3>7.2 Kỹ thuật thêm / xóa phần tử an toàn (shift-safe)</h3>
+          ${codeBlock(`// Chèn x vào vị trí pos (dịch PHẢI từ cuối về pos)\nfor (int i = n; i > pos; i--) a[i] = a[i - 1];\na[pos] = x; n++;\n\n// Xóa tại vị trí pos (dịch TRÁI từ pos đến n-2)\nfor (int i = pos; i < n - 1; i++) a[i] = a[i + 1];\nn--;`, 'Thêm & xóa mảng 1 chiều')}
+          <h3>7.3 Interchange Sort (Tăng dần)</h3>
+          ${codeBlock(`for (int i = 0; i < n - 1; i++)\n  for (int j = i + 1; j < n; j++)\n    if (a[i] > a[j]) swap(a[i], a[j]);`, 'Sắp xếp cơ bản')}
+        `
+      },
+      {
+        id: 8, title: 'Chương 8: Mảng 2 chiều (Ma trận) & Chuỗi ký tự', short: 'Ma trận & Chuỗi',
+        keywords: 'ma trận m[j][i] đường chéo chính phụ xoắn ốc chuỗi strlen strcmp strcpy strcat \\0',
+        html: `
+          <h3>8.1 Ma trận & Bẫy đảo chỉ số <code>m[j][i]</code></h3>
+          <ul>
+            <li>Đường chéo chính: <code class="inline">i == j</code> &nbsp;•&nbsp; Đường chéo phụ: <code class="inline">i + j == n - 1</code>.</li>
+            <li>Tam giác trên chéo chính: <code class="inline">j &gt; i</code> &nbsp;•&nbsp; Dưới chéo chính: <code class="inline">j &lt; i</code>.</li>
+            <li>Coi chừng bẫy đề thi PDF Câu 15: vòng lặp chạy <code>i</code> rồi <code>j</code> nhưng lại in <code class="inline">m[j][i]</code>!</li>
+          </ul>
+          <h3>8.2 Ma trận xoắn ốc 4 biên (<code>h1, h2, c1, c2</code>)</h3>
+          ${codeBlock(`int h1 = 0, h2 = m - 1, c1 = 0, c2 = n - 1, val = 1;\nwhile (h1 <= h2 && c1 <= c2) {\n  for (int i = c1; i <= c2; i++) a[h1][i] = val++; h1++;\n  for (int i = h1; i <= h2; i++) a[i][c2] = val++; c2--;\n  if (h1 <= h2) { for (int i = c2; i >= c1; i--) a[h2][i] = val++; h2--; }\n  if (c1 <= c2) { for (int i = h2; i >= h1; i--) a[i][c1] = val++; c1++; }\n}`, 'Thuật toán xoắn ốc 4 biên')}
+          <h3>8.3 Chuỗi ký tự kiểu C (<code>&lt;string.h&gt;</code>)</h3>
+          <ul>
+            <li>Luôn kết thúc bằng ký tự rỗng <code class="inline">'\\0'</code> (mã ASCII 0).</li>
+            <li><code class="inline">strlen(s)</code>: lấy độ dài không tính <code>'\\0'</code>.</li>
+            <li><code class="inline">strcpy(dest, src)</code>: sao chép chuỗi (không dùng <code>=</code> được).</li>
+            <li><code class="inline">strcmp(a, b) == 0</code>: so sánh 2 chuỗi bằng nhau (không dùng <code>a == b</code> được).</li>
+            <li><code class="inline">strcat(s1, s2)</code>: nối <code>s2</code> vào cuối <code>s1</code>.</li>
+          </ul>
+        `
+      },
+      {
+        id: 9, title: 'Chương 9: Con trỏ, Địa chỉ bộ nhớ & Macro #define', short: 'Con trỏ & Macro',
+        keywords: 'con trỏ pointer & * nullptr new delete arr &arr[0] &arr #define macro MAN',
+        html: `
+          <h3>9.1 Con trỏ & Toán tử <code>&amp;</code>, <code>*</code></h3>
+          <ul>
+            <li><code class="inline">&amp;x</code>: lấy địa chỉ ô nhớ của biến <code>x</code>.</li>
+            <li><code class="inline">*p</code>: truy cập / sửa giá trị tại địa chỉ mà con trỏ <code>p</code> đang trỏ tới.</li>
+            <li>Với mảng <code>a</code>: <code class="inline">*(a + i) == a[i]</code>. Phép cộng con trỏ <code>p + 1</code> nhảy đúng <code>sizeof(kiểu)</code> byte.</li>
+          </ul>
+          <div class="callout callout-info">
+            <div class="callout-title">💡 Giải thích PDF Câu 17: <code>arr</code>, <code>&amp;arr[0]</code>, <code>&amp;arr</code></div>
+            Cả ba đều in ra <strong>cùng một địa chỉ bắt đầu mảng</strong> (vd: <code>1200, 1200, 1200</code>). Khác biệt chỉ nằm ở kiểu dữ liệu khi cộng 1: <code>arr + 1</code> nhảy 1 phần tử (<code>1204</code>), còn <code>&amp;arr + 1</code> nhảy hết cả mảng!
+          </div>
+          <h3>9.2 Bẫy tiền xử lý Macro <code>#define</code></h3>
+          <p>Macro chỉ là <strong>thay thế văn bản mù quáng</strong> trước khi biên dịch. Thiếu ngoặc hoặc truyền biểu thức có <code>++</code> / <code>--</code> rất dễ sinh lỗi:</p>
+          ${codeBlock(`#define SQ(x) x * x\ncout << SQ(2 + 3); // Mở rộng: 2 + 3 * 2 + 3 = 11 (KHÔNG phải 25!)\n\n#define MAN(x, y) ((x) > (y)) ? (x) : (y);\nint i = 10, j = 5;\nint k = MAN(++i, j++);\n// Mở rộng: k = ((++i) > (j++)) ? (++i) : (j++);;\n// So sánh: i=11 > j=5 (j thành 6) ĐÚNG -> chạy (++i) -> i=12, k=12!`, 'Dry-run PDF Câu 18')}
+        `
+      },
+      {
+        id: 10, title: 'Chương 10: Đệ quy, Stack & Hệ đếm', short: 'Đệ quy & Stack',
+        keywords: 'đệ quy recursion base case call stack LIFO push pop 215 nhị phân hex bát phân',
+        html: `
+          <h3>10.1 Cấu trúc hàm đệ quy</h3>
+          <p>Mọi hàm đệ quy đều cần 2 phần: <strong>Điều kiện dừng (base case)</strong> để không bị tràn Call Stack (Stack Overflow) và <strong>bước gọi lại chính nó</strong> với bài toán nhỏ hơn.</p>
+          ${codeBlock(`void F(unsigned N, unsigned h) {\n  if (N) F(N / h, h);         // Gọi đệ quy TRƯỚC\n  if (N) printf("%X", N % h); // In ra KHI QUAY LUI (đúng thứ tự!)\n}\n// F(10, 2) -> in ra: 1010`, 'Trace PDF Câu 22')}
+          <h3>10.2 Bẫy đề thi Đổi cơ số bằng Stack (LIFO)</h3>
+          <div class="callout callout-trap">
+            <div class="callout-title">⚠️ Đọc thật kỹ câu hỏi đề thi! (PDF Câu 16: số 215)</div>
+            Khi chia liên tiếp <code>215</code> cho <code>2</code> lấy dư được: <code>1, 1, 1, 0, 1, 0, 1, 1</code>.<br/>
+            • Nếu đề hỏi <strong>"thứ tự đưa vào Stack (số tính trước vào trước)"</strong>: <code>11101011</code>.<br/>
+            • Nếu đề hỏi <strong>"kết quả lấy ra từ đỉnh Stack (LIFO / số nhị phân đúng)"</strong>: <code>11010111</code>.
+          </div>
+          <h3>10.3 Widget tương tác: Mô phỏng Đổi cơ số & Stack trực quan</h3>
+          <div class="widget-box" id="widget-stack"></div>
+        `
+      },
+      {
+        id: 11, title: 'Cheatsheet 1 Trang & Tổng hợp Bẫy Đề Thi', short: 'Cheatsheet & Bẫy thi',
+        keywords: 'cheatsheet thư viện stdio iostream math string stdlib iomanip bẫy đề thi checklist',
+        html: `
+          <h3>1. Tra cứu nhanh Thư viện chuẩn C/C++</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>Thư viện</th><th>Hàm / Đối tượng chính</th></tr>
+            <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>, <code>scanf</code>, <code>puts</code>, <code>getchar</code></td></tr>
+            <tr><td><code>&lt;iostream&gt;</code></td><td><code>cin</code>, <code>cout</code>, <code>endl</code></td></tr>
+            <tr><td><code>&lt;iomanip&gt;</code></td><td><code>fixed</code>, <code>setprecision</code>, <code>setw</code></td></tr>
+            <tr><td><code>&lt;math.h&gt;</code> / <code>&lt;cmath&gt;</code></td><td><code>sqrt</code>, <code>pow</code>, <code>fabs</code>, <code>abs</code>, <code>floor</code>, <code>ceil</code></td></tr>
+            <tr><td><code>&lt;string.h&gt;</code> / <code>&lt;cstring&gt;</code></td><td><code>strlen</code>, <code>strcpy</code>, <code>strcmp</code>, <code>strcat</code></td></tr>
+            <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>abs</code>, <code>rand</code>, <code>srand</code>, <code>malloc</code>, <code>free</code></td></tr>
+          </table></div>
+          <h3>2. Bảng tổng hợp 10 Bẫy Đề Thi hay gặp nhất</h3>
+          <div class="tbl-wrap"><table class="doc-tbl">
+            <tr><th>#</th><th>Bẫy đề thi</th><th>Lưu ý ngắn gọn</th></tr>
+            <tr><td>1</td><td><code>int</code> 16-bit vs 32/64-bit</td><td>Đề cũ Turbo C: <code>32768</code> cần <code>long</code></td></tr>
+            <tr><td>2</td><td><code>switch(float)</code></td><td>Lỗi biên dịch! Chỉ nhận số nguyên/<code>char</code></td></tr>
+            <tr><td>3</td><td>Thiếu <code>break</code> trong <code>switch</code></td><td>Trôi nhánh (fall-through) xuống case sau</td></tr>
+            <tr><td>4</td><td><code>if (x = 5)</code></td><td>Gán 5 cho x (luôn đúng), phải là <code>==</code></td></tr>
+            <tr><td>5</td><td><code>a / b</code> hai số nguyên</td><td>Chia lấy nguyên (vd: <code>5 / 2 == 2</code>)</td></tr>
+            <tr><td>6</td><td><code>m[j][i]</code> trong 2 vòng lặp</td><td>Đảo ngược chỉ số dòng và cột</td></tr>
+            <tr><td>7</td><td>Truyền tham trị vs tham chiếu</td><td>Không có <code>&amp;</code> thì biến ngoài <code>main</code> không đổi</td></tr>
+            <tr><td>8</td><td>Macro thiếu ngoặc / có <code>++</code></td><td>Thay thế văn bản trực tiếp (<code>MAN(++i, j++)</code>)</td></tr>
+            <tr><td>9</td><td><code>arr</code>, <code>&amp;arr[0]</code>, <code>&amp;arr</code></td><td>Cùng địa chỉ bắt đầu khi in ra</td></tr>
+            <tr><td>10</td><td>Stack push vs pop</td><td>Phân biệt thứ tự đẩy vào vs thứ tự đọc ra LIFO</td></tr>
+          </table></div>
+        `
+      }
+    ];
+
+    /* =========================================================================
+       5. STATE & LOCALSTORAGE (cpp_quiz_progress_v2 + LEGACY MIGRATION)
+       ========================================================================= */
+    const STORAGE_KEY = 'cpp_quiz_progress_v2';
+    const DEF_STATE = {
+      theme: 'dark',
+      answers: {},
+      bookmarks: [],
+      wrongIds: [],
+      theoryRead: [],
+      theoryFontSize: 15,
+      streak: 0,
+      bestStreak: 0,
+      examHistory: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...DEF_STATE, ...JSON.parse(raw) };
+        for (const old of ['cpp_quiz_600_v2', 'cpp_quiz_500_state_v1', 'cpp_quiz_state']) {
+          const r = localStorage.getItem(old);
+          if (r) {
+            const o = JSON.parse(r);
+            const m = { ...DEF_STATE, theme: o.theme || 'dark', answers: o.answers || {}, bookmarks: o.bookmarks || [], wrongIds: o.wrongIds || [], examHistory: o.examHistory || [] };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(m));
+            return m;
+          }
+        }
+      } catch {}
+      return { ...DEF_STATE };
+    }
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+
+    let state = loadState();
+    document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('btn-theme').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      saveState();
+    };
+    document.getElementById('btn-reset').onclick = () => modal({
+      title: 'Đặt lại toàn bộ tiến độ?',
+      message: 'Tất cả câu trả lời, chương lý thuyết đã đọc, bookmark và lịch sử thi thử sẽ bị xóa.',
+      confirmText: 'Đặt lại',
+      onConfirm: () => {
+        const t = state.theme;
+        state = { ...DEF_STATE, theme: t, answers: {}, bookmarks: [], wrongIds: [], theoryRead: [], examHistory: [] };
+        saveState(); renderCurrent(); toast('Đã đặt lại tiến độ.');
+      }
+    });
+
+    /* =========================================================================
+       6. ROUTING & TAB CONTROLLERS
+       ========================================================================= */
+    let activeTab = 'overview';
+    let curChapter = 1;
+    let theorySearch = '';
+    let pf = { type: 'all', topic: 'all', diff: 'all', status: 'all' };
+    let pList = QUESTIONS.slice(), pIdx = 0, pJumpPage = 0;
+    let bf = { q: '', type: 'all', topic: 'all', status: 'all', page: 0 }, bkOpen = {};
+    let exam = null;
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['overview', 'theory', 'practice', 'exam', 'bank'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
+      renderCurrent();
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    function renderCurrent() {
+      if (activeTab === 'overview') renderOverview();
+      else if (activeTab === 'theory') renderTheory();
+      else if (activeTab === 'practice') renderPractice();
+      else if (activeTab === 'exam') renderExam();
+      else if (activeTab === 'bank') renderBank();
+    }
+
+    function openTheory(chId) { curChapter = chId; switchTab('theory'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openPractice(filter, jumpId = null) {
+      pf = { ...pf, ...filter };
+      rebuildPractice();
+      pIdx = jumpId ? Math.max(0, pList.findIndex(q => q.id === jumpId)) : 0;
+      pJumpPage = Math.floor(pIdx / 40);
+      switchTab('practice');
+    }
+
+    /* =========================================================================
+       7. TAB 1: DASHBOARD OVERVIEW
+       ========================================================================= */
+    function renderOverview() {
+      const el = document.getElementById('view-overview');
+      const ids = Object.keys(state.answers);
+      const answered = ids.length;
+      const correct = ids.filter(id => QUESTIONS[id - 1] && state.answers[id] === QUESTIONS[id - 1].answer).length;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      const mcqDone = QUESTIONS.filter(q => q.type === 'mcq' && state.answers[q.id] !== undefined).length;
+      const fillDone = QUESTIONS.filter(q => q.type === 'fill' && state.answers[q.id] !== undefined).length;
+      const lastExam = state.examHistory[0];
+
+      el.innerHTML = `
+        <div class="hero">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">✅ ${QUESTIONS.length} câu hỏi (${MCQ_TOTAL} MCQ + ${FILL_TOTAL} Điền khuyết) • ${THEORY_CHAPTERS.length} chương Lý thuyết</span>
+            <h2>Tự học & Luyện thi Nhập môn Lập trình C/C++</h2>
+            <p>Chuẩn chương trình đại học kỹ thuật / HCMUTE. Đọc lý thuyết trực quan như DevDocs, tương tác trực tiếp Bảng mã ASCII, Kiểu 16/32/64-bit, Stack Visualizer và liên kết 2 chiều với 600 câu hỏi.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openTheory(1)" class="btn btn-primary">📖 Đọc Lý thuyết</button>
+            <button onclick="openPractice({type:'all',topic:'all',diff:'all',status:'all'})" class="btn btn-secondary" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);">🎯 Luyện tập ngay</button>
+            <button onclick="switchTab('exam')" class="btn btn-secondary" style="background:#fff;color:#0d1117;">⏱ Thi thử tính giờ</button>
+          </div>
+        </div>
+
+        <div class="grid-kpi mt-4">
+          <div class="kpi-card">
+            <div class="kpi-label">Câu hỏi đã làm</div>
+            <div class="kpi-value" style="color:var(--primary)">${answered} <span style="font-size:14px;color:var(--text-muted)">/ ${QUESTIONS.length}</span></div>
+            <div class="kpi-sub">MCQ ${mcqDone}/${MCQ_TOTAL} • Điền khuyết ${fillDone}/${FILL_TOTAL}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Độ chính xác</div>
+            <div class="kpi-value" style="color:var(--success)">${acc}%</div>
+            <div class="kpi-sub">${correct} câu đúng • ${state.wrongIds.length} câu sai</div>
+          </div>
+          <div class="kpi-card clickable" onclick="switchTab('theory')">
+            <div class="kpi-label">Tiến độ đọc Lý thuyết</div>
+            <div class="kpi-value" style="color:var(--primary)">${state.theoryRead.length} <span style="font-size:14px;color:var(--text-muted)">/ ${THEORY_CHAPTERS.length}</span></div>
+            <div class="kpi-sub">Bấm để mở sổ tay →</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Điểm thi thử gần nhất</div>
+            <div class="kpi-value" style="color:var(--warn)">${lastExam ? lastExam.score : '—'}</div>
+            <div class="kpi-sub">${lastExam ? `${lastExam.correct}/${lastExam.total} đúng • ${lastExam.date}` : 'Chưa thi lần nào'}</div>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 style="font-size:16px;font-weight:800;">📊 Độ chính xác theo 10 chủ đề</h3>
+            <div class="flex gap-2">
+              <button onclick="openPractice({type:'fill',topic:'all',diff:'all',status:'all'})" class="btn btn-secondary btn-sm">✍️ 100 Điền khuyết</button>
+              <button onclick="openPractice({type:'all',topic:'all',diff:'all',status:'wrong'})" class="btn btn-danger btn-sm">Ôn ${state.wrongIds.length} câu sai</button>
+            </div>
+          </div>
+          ${TOPICS.map(t => {
+            const list = QUESTIONS.filter(q => q.topic === t.id);
+            const done = list.filter(q => state.answers[q.id] !== undefined);
+            const ok = done.filter(q => state.answers[q.id] === q.answer).length;
+            const pct = done.length ? Math.round((ok / done.length) * 100) : 0;
+            return `
+              <div class="bar-row">
+                <button onclick="openTheory(${t.id})" style="text-align:left;font-weight:600;color:var(--text);" title="Xem lý thuyết chương ${t.id}">${t.id}. ${t.short}</button>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${pct >= 75 ? 'var(--success)' : pct >= 40 ? 'var(--warn)' : 'var(--primary)'}"></div></div>
+                <span style="text-align:right;font-family:var(--font-mono);color:var(--text-muted);">${ok}/${done.length} (${pct}%)</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. TAB 2: THEORY HANDBOOK + 3 MINI INTERACTIVE WIDGETS
+       ========================================================================= */
+    function renderTheory() {
+      const el = document.getElementById('view-theory');
+      const kw = theorySearch.trim().toLowerCase();
+      const chList = kw ? THEORY_CHAPTERS.filter(c => `${c.title} ${c.keywords} ${c.html}`.toLowerCase().includes(kw)) : THEORY_CHAPTERS;
+      const ch = THEORY_CHAPTERS.find(c => c.id === curChapter) || THEORY_CHAPTERS[0];
+      const isRead = state.theoryRead.includes(ch.id);
+      const readPct = Math.round((state.theoryRead.length / THEORY_CHAPTERS.length) * 100);
+      const prevCh = THEORY_CHAPTERS.find(c => c.id === ch.id - 1);
+      const nextCh = THEORY_CHAPTERS.find(c => c.id === ch.id + 1);
+
+      el.innerHTML = `
+        <div class="theory-layout">
+          <aside class="theory-sidebar">
+            <div class="mb-2">
+              <div class="flex justify-between" style="font-size:12px;font-weight:700;margin-bottom:4px;">
+                <span>Mục lục (${state.theoryRead.length}/${THEORY_CHAPTERS.length})</span>
+                <span style="color:var(--success)">${readPct}%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${readPct}%;background:var(--success)"></div></div>
+            </div>
+            <input id="th-search" class="input mt-2 mb-3" style="width:100%;" value="${esc(theorySearch)}" placeholder="Tìm: ASCII, switch, con trỏ..." />
+            <div>
+              ${chList.map(item => `
+                <button class="toc-item ${item.id === ch.id ? 'active' : ''}" onclick="openTheory(${item.id})">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.id <= 10 ? `C${item.id}.` : '★'} ${item.short}</span>
+                  ${state.theoryRead.includes(item.id) ? '<span class="toc-check">✓</span>' : ''}
+                </button>
+              `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);padding:8px;">Không tìm thấy chương khớp.</div>'}
+            </div>
+          </aside>
+
+          <article class="theory-reader">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary">${ch.id <= 10 ? `Chương ${ch.id} / 10` : 'Cheatsheet'}</span>
+                <button onclick="setTheoryFont(-1)" class="btn btn-secondary btn-sm" title="Giảm cỡ chữ">A-</button>
+                <button onclick="setTheoryFont(0)" class="btn btn-secondary btn-sm" title="Mặc định">A</button>
+                <button onclick="setTheoryFont(1)" class="btn btn-secondary btn-sm" title="Tăng cỡ chữ">A+</button>
+              </div>
+              <button onclick="toggleTheoryRead(${ch.id})" class="btn ${isRead ? 'btn-success' : 'btn-secondary'} btn-sm">
+                ${isRead ? '✓ Đã đọc xong' : '○ Đánh dấu đã đọc'}
+              </button>
+            </div>
+
+            <div class="theory-prose" style="font-size:${state.theoryFontSize}px;">
+              <h2>${ch.title}</h2>
+              ${ch.html}
+            </div>
+
+            <div style="max-width:820px;margin:28px auto 0;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
+              <div class="flex gap-2">
+                ${prevCh ? `<button onclick="openTheory(${prevCh.id})" class="btn btn-secondary btn-sm">← Chương trước</button>` : ''}
+                ${nextCh ? `<button onclick="openTheory(${nextCh.id})" class="btn btn-secondary btn-sm">Chương tiếp →</button>` : ''}
+              </div>
+              ${ch.id <= 10 ? `
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="openPractice({type:'mcq',topic:${ch.id},diff:'all',status:'all'})" class="btn btn-primary btn-sm">Luyện trắc nghiệm chương này →</button>
+                  <button onclick="openPractice({type:'fill',topic:${ch.id},diff:'all',status:'all'})" class="btn btn-warn btn-sm">Luyện câu điền khuyết →</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        </div>
+      `;
+
+      const sr = document.getElementById('th-search');
+      sr.oninput = (e) => {
+        theorySearch = e.target.value; renderTheory();
+        const ns = document.getElementById('th-search'); ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length);
+      };
+
+      // Mount interactive mini widgets inside Theory chapter
+      if (ch.id === 1) { mountArchWidget(); mountAsciiWidget(); }
+      if (ch.id === 10) { mountStackWidget(); }
+    }
+
+    function setTheoryFont(d) {
+      state.theoryFontSize = d === 0 ? 15 : Math.min(20, Math.max(13, state.theoryFontSize + d));
+      saveState(); renderTheory();
+    }
+    function toggleTheoryRead(id) {
+      if (state.theoryRead.includes(id)) state.theoryRead = state.theoryRead.filter(x => x !== id);
+      else state.theoryRead.push(id);
+      saveState(); renderTheory();
+    }
+
+    // Widget 1: 16-bit vs 32/64-bit Data Types
+    let archMode = '16';
+    function mountArchWidget() {
+      const box = document.getElementById('widget-arch'); if (!box) return;
+      const rows = archMode === '16'
+        ? [['char','1 byte','-128 .. 127'],['short','2 byte','-32,768 .. 32,767'],['int','2 byte','-32,768 .. 32,767 (KHÔNG chứa 32768!)'],['unsigned int','2 byte','0 .. 65,535'],['long','4 byte','-2.14e9 .. 2.14e9 (chứa được 32768)'],['float','4 byte','~6–7 chữ số có nghĩa'],['double','8 byte','~15–16 chữ số có nghĩa']]
+        : [['char','1 byte','-128 .. 127'],['short','2 byte','-32,768 .. 32,767'],['int','4 byte','-2,147,483,648 .. 2,147,483,647'],['unsigned int','4 byte','0 .. 4,294,967,295'],['long long','8 byte','~ -9.22e18 .. 9.22e18'],['float','4 byte','~6–7 chữ số có nghĩa'],['double','8 byte','~15–16 chữ số có nghĩa']];
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <strong style="font-size:13.5px;">Chế độ môi trường:</strong>
+          <div class="flex gap-1">
+            <button class="btn btn-sm ${archMode==='16'?'btn-primary':'btn-secondary'}" onclick="archMode='16';mountArchWidget()">16-bit (Đề thi cũ)</button>
+            <button class="btn btn-sm ${archMode==='64'?'btn-primary':'btn-secondary'}" onclick="archMode='64';mountArchWidget()">32/64-bit (Hiện đại)</button>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table class="doc-tbl"><tr><th>Kiểu</th><th>Kích thước</th><th>Miền giá trị</th></tr>${rows.map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
+      `;
+    }
+
+    // Widget 2: ASCII Explorer
+    let asciiGroup = 'upper';
+    function mountAsciiWidget() {
+      const box = document.getElementById('widget-ascii'); if (!box) return;
+      const groups = { digit: [48,57,'Số 0–9'], upper: [65,90,'Chữ hoa A–Z'], lower: [97,122,'Chữ thường a–z'], special: [33,47,'Ký tự đặc biệt'] };
+      const [s, e] = groups[asciiGroup];
+      let cells = '';
+      for (let c = s; c <= e; c++) {
+        cells += `<div style="padding:4px 6px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:var(--font-mono);font-size:12px;background:var(--code-bg);"><strong>${esc(String.fromCharCode(c))}</strong><div style="color:var(--text-muted);font-size:10px;">${c} • 0x${c.toString(16).toUpperCase()}</div></div>`;
+      }
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex flex-wrap gap-1">
+            ${Object.entries(groups).map(([k, v]) => `<button class="btn btn-sm ${asciiGroup===k?'btn-primary':'btn-secondary'}" onclick="asciiGroup='${k}';mountAsciiWidget()">${v[2]}</button>`).join('')}
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="asc-in" maxlength="1" class="input" style="width:74px;text-align:center;font-family:var(--font-mono);" placeholder="Gõ 1 kt" />
+            <span id="asc-out" style="font-family:var(--font-mono);font-size:12px;color:var(--primary);"></span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;">${cells}</div>
+      `;
+      const inp = document.getElementById('asc-in');
+      inp.oninput = () => {
+        const ch = inp.value;
+        document.getElementById('asc-out').textContent = ch ? `Dec: ${ch.charCodeAt(0)} | Hex: 0x${ch.charCodeAt(0).toString(16).toUpperCase()} | Bin: ${ch.charCodeAt(0).toString(2)}` : '';
+      };
+    }
+
+    // Widget 3: Base Conversion & Stack Visualizer
+    function mountStackWidget() {
+      const box = document.getElementById('widget-stack'); if (!box) return;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <label style="font-size:13px;font-weight:700;">Số nguyên:</label>
+          <input id="st-num" type="number" min="0" value="215" class="input" style="width:100px;font-family:var(--font-mono);" />
+          <label style="font-size:13px;font-weight:700;">Cơ số:</label>
+          <select id="st-base" class="select">
+            <option value="2" selected>2 (Nhị phân)</option>
+            <option value="8">8 (Bát phân)</option>
+            <option value="16">16 (Hex)</option>
+          </select>
+          <button onclick="runStackViz()" class="btn btn-primary btn-sm">▶ Chạy mô phỏng</button>
+        </div>
+        <div id="st-result"></div>
+      `;
+      runStackViz();
+    }
+    function runStackViz() {
+      const num = Math.max(0, parseInt(document.getElementById('st-num').value || '0', 10));
+      const base = parseInt(document.getElementById('st-base').value || '2', 10);
+      const out = document.getElementById('st-result'); if (!out) return;
+      const steps = [], rems = [];
+      let n = num;
+      if (n === 0) { steps.push('0 / ' + base + ' = 0 dư 0'); rems.push('0'); }
+      while (n > 0) {
+        const q = Math.floor(n / base), r = (n % base).toString(base).toUpperCase();
+        steps.push(`${n} / ${base} = ${q} dư ${r}`);
+        rems.push(r);
+        n = q;
+      }
+      const pushOrder = rems.join('');
+      const popOrder = rems.slice().reverse().join('');
+      out.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;">
+          <div style="flex:1;min-width:220px;">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Các bước chia dư:</div>
+            <pre class="code-block" style="background:var(--code-bg);border:1px solid var(--border);border-radius:8px;">${steps.join('\n')}</pre>
+            <div class="mt-2" style="font-size:13px;">
+              • Thứ tự <strong>Push vào Stack</strong> (đáy → đỉnh): <code class="inline">${pushOrder}</code><br/>
+              • Kết quả <strong>Pop ra (LIFO / đúng)</strong>: <code class="inline" style="color:var(--success)">${popOrder}</code>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;text-align:center;">Stack (đỉnh ở trên)</div>
+            <div class="stack-viz">
+              ${rems.map((r, i) => `<div class="stack-slot">${r}${i === rems.length - 1 ? ' ← TOP' : ''}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. TAB 3: PRACTICE MODE (WITH THEORY DEEP-LINK)
+       ========================================================================= */
+    function rebuildPractice() {
+      pList = QUESTIONS.filter(q => {
+        if (pf.type !== 'all' && q.type !== pf.type) return false;
+        if (pf.topic !== 'all' && q.topic !== Number(pf.topic)) return false;
+        if (pf.diff !== 'all' && q.difficulty !== pf.diff) return false;
+        const a = state.answers[q.id];
+        if (pf.status === 'unanswered' && a !== undefined) return false;
+        if (pf.status === 'correct' && a !== q.answer) return false;
+        if (pf.status === 'wrong' && !state.wrongIds.includes(q.id)) return false;
+        if (pf.status === 'bookmarked' && !state.bookmarks.includes(q.id)) return false;
+        return true;
+      });
+      if (pIdx >= pList.length) pIdx = 0;
+    }
+
+    function renderPractice() {
+      const el = document.getElementById('view-practice');
+      rebuildPractice();
+      const filters = `
+        <div class="filter-bar mb-3">
+          <select id="pf-type" class="select">
+            <option value="all" ${pf.type==='all'?'selected':''}>Tất cả (${QUESTIONS.length})</option>
+            <option value="mcq" ${pf.type==='mcq'?'selected':''}>Trắc nghiệm (${MCQ_TOTAL})</option>
+            <option value="fill" ${pf.type==='fill'?'selected':''}>Điền khuyết (${FILL_TOTAL})</option>
+          </select>
+          <select id="pf-topic" class="select">
+            <option value="all">Tất cả 10 chủ đề</option>
+            ${TOPICS.map(t => `<option value="${t.id}" ${Number(pf.topic)===t.id?'selected':''}>${t.id}. ${t.short}</option>`).join('')}
+          </select>
+          <select id="pf-diff" class="select">
+            <option value="all">Mọi độ khó</option>
+            <option value="easy" ${pf.diff==='easy'?'selected':''}>Dễ</option>
+            <option value="medium" ${pf.diff==='medium'?'selected':''}>Trung bình</option>
+            <option value="hard" ${pf.diff==='hard'?'selected':''}>Khó</option>
+          </select>
+          <select id="pf-status" class="select">
+            <option value="all">Mọi trạng thái</option>
+            <option value="unanswered" ${pf.status==='unanswered'?'selected':''}>Chưa làm</option>
+            <option value="wrong" ${pf.status==='wrong'?'selected':''}>Làm sai (${state.wrongIds.length})</option>
+            <option value="bookmarked" ${pf.status==='bookmarked'?'selected':''}>Đã đánh dấu (${state.bookmarks.length})</option>
+          </select>
+          <input id="pf-jump" type="number" min="1" max="${QUESTIONS.length}" class="input" style="width:88px;" placeholder="Tới ID#" />
+        </div>
+      `;
+      if (!pList.length) {
+        el.innerHTML = filters + `<div class="card" style="text-align:center;padding:40px;">Không có câu hỏi khớp bộ lọc.</div>`;
+        bindPF(); return;
+      }
+      const q = pList[pIdx], ua = state.answers[q.id], done = ua !== undefined, bm = state.bookmarks.includes(q.id), letters = ['A','B','C','D'];
+      const bOpts = q.type === 'fill' ? (!done ? { state:'empty' } : ua === q.answer ? { state:'correct', chosen: q.options[ua] } : { state:'wrong', chosen: q.options[ua], correct: q.options[q.answer] }) : null;
+      const tPages = Math.ceil(pList.length / 40); if (pJumpPage >= tPages) pJumpPage = tPages - 1;
+      const slice = pList.slice(pJumpPage * 40, (pJumpPage + 1) * 40);
+
+      el.innerHTML = filters + `
+        <div class="grid-practice">
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="badge badge-primary">#${q.id}</span>
+                <span class="badge ${q.type==='fill'?'badge-warn':'badge-neutral'}">${q.type==='fill'?'✍️ Điền khuyết':'📘 Trắc nghiệm'}</span>
+                <span class="badge badge-neutral">${topicName(q.topic)}</span>
+                <span class="badge ${diffCls(q.difficulty)}">${diffLabel(q.difficulty)}</span>
+              </div>
+              <button onclick="toggleBm(${q.id})" class="btn btn-secondary btn-sm">${bm?'★ Đã lưu':'☆ Đánh dấu (B)'}</button>
+            </div>
+            <div style="font-size:15.5px;font-weight:700;">${esc(q.question)}</div>
+            ${q.code ? `<div class="code-wrap"><div class="code-head"><span>C / C++</span><button onclick="copyText(QUESTIONS[${q.id-1}].code.replace(/___BLANK___/g,'______'))" style="color:var(--primary);font-weight:700;">Copy code</button></div><pre class="code-block"><code>${highlightCpp(q.code, bOpts)}</code></pre></div>` : ''}
+            <div class="option-list">
+              ${q.options.map((opt, i) => `<button class="option-btn ${done?(i===q.answer?'correct':i===ua?'wrong':''):''}" onclick="answerP(${q.id},${i})"><span class="option-key">${letters[i]}</span><span class="option-text">${esc(opt)}</span></button>`).join('')}
+            </div>
+            ${done ? `
+              <div class="explain-box ${ua===q.answer?'ok':'bad'} fade-in">
+                <div style="font-weight:800;margin-bottom:4px;">${ua===q.answer?'✅ Chính xác!':`❌ Chưa đúng — Đáp án: ${letters[q.answer]} (${esc(q.options[q.answer])})`}</div>
+                <div>${esc(q.explanation)}</div>
+                <button onclick="openTheory(${q.topic})" class="btn btn-secondary btn-sm mt-2">📖 Xem lý thuyết Chương ${q.topic}</button>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between" style="padding-top:10px;border-top:1px solid var(--border);">
+              <button onclick="moveP(-1)" ${pIdx===0?'disabled':''} class="btn btn-secondary">← Trước</button>
+              <span style="font-size:12.5px;color:var(--text-muted);">${pIdx+1} / ${pList.length}</span>
+              <button onclick="moveP(1)" ${pIdx===pList.length-1?'disabled':''} class="btn btn-primary">Tiếp →</button>
+            </div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="flex justify-between mb-2" style="font-size:12.5px;font-weight:700;"><span>Nhảy nhanh</span><span>Trang ${pJumpPage+1}/${tPages}</span></div>
+            <div class="palette-grid">
+              ${slice.map((it, k) => {
+                const ri = pJumpPage * 40 + k, a = state.answers[it.id];
+                const cls = [a!==undefined?(a===it.answer?'ok':'bad'):'', state.bookmarks.includes(it.id)?'flag':'', ri===pIdx?'current':''].join(' ');
+                return `<button class="pal-btn ${cls}" onclick="pIdx=${ri};renderPractice()">${it.id}</button>`;
+              }).join('')}
+            </div>
+            ${tPages > 1 ? `<div class="flex justify-between mt-3"><button onclick="pJumpPage--;renderPractice()" ${pJumpPage===0?'disabled':''} class="btn btn-secondary btn-sm">←</button><button onclick="pJumpPage++;renderPractice()" ${pJumpPage===tPages-1?'disabled':''} class="btn btn-secondary btn-sm">→</button></div>` : ''}
+          </div>
+        </div>
+      `;
+      bindPF();
+    }
+    function bindPF() {
+      const bind = (id, fn) => { const e = document.getElementById(id); if (e) e.onchange = fn; };
+      bind('pf-type', e => { pf.type = e.target.value; pIdx = 0; pJumpPage = 0; renderPractice(); });
+      bind('pf-topic', e => { pf.topic = e.target.value; pIdx = 0; pJumpPage = 0; renderPractice(); });
+      bind('pf-diff', e => { pf.diff = e.target.value; pIdx = 0; pJumpPage = 0; renderPractice(); });
+      bind('pf-status', e => { pf.status = e.target.value; pIdx = 0; pJumpPage = 0; renderPractice(); });
+      bind('pf-jump', e => {
+        const id = parseInt(e.target.value, 10);
+        const idx = pList.findIndex(q => q.id === id);
+        if (idx >= 0) { pIdx = idx; pJumpPage = Math.floor(pIdx / 40); renderPractice(); }
+        else toast('ID không nằm trong bộ lọc hiện tại.');
+      });
+    }
+    function answerP(qid, i) {
+      const q = QUESTIONS[qid - 1]; state.answers[qid] = i;
+      if (i === q.answer) state.wrongIds = state.wrongIds.filter(x => x !== qid);
+      else if (!state.wrongIds.includes(qid)) state.wrongIds.push(qid);
+      saveState(); renderPractice();
+    }
+    function toggleBm(qid) {
+      if (state.bookmarks.includes(qid)) state.bookmarks = state.bookmarks.filter(x => x !== qid);
+      else state.bookmarks.push(qid);
+      saveState(); renderPractice();
+    }
+    function moveP(d) { const n = pIdx + d; if (n >= 0 && n < pList.length) { pIdx = n; pJumpPage = Math.floor(pIdx / 40); renderPractice(); } }
+
+    /* =========================================================================
+       10. TAB 4: TIMED MOCK EXAM
+       ========================================================================= */
+    const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    function renderExam() {
+      const el = document.getElementById('view-exam');
+      if (!exam) {
+        el.innerHTML = `
+          <div class="card" style="max-width:640px;margin:0 auto;">
+            <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">⏱ Thi thử tính giờ (Mock Exam)</h2>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Chấm điểm thang 10, tự nộp khi hết giờ và liên kết trực tiếp về chương Lý thuyết tương ứng.</p>
+            <div style="display:grid;gap:12px;">
+              <select id="ex-count" class="select"><option value="20">20 câu</option><option value="30">30 câu</option><option value="40" selected>40 câu</option><option value="50">50 câu</option></select>
+              <select id="ex-mix" class="select"><option value="mixed" selected>Hỗn hợp (75% MCQ + 25% Điền khuyết)</option><option value="mcq">Chỉ Trắc nghiệm</option><option value="fill">Chỉ Điền khuyết</option></select>
+              <select id="ex-mins" class="select"><option value="15">15 phút</option><option value="30">30 phút</option><option value="45" selected>45 phút</option><option value="60">60 phút</option></select>
+              <button onclick="startExam()" class="btn btn-primary" style="padding:11px;">Bắt đầu làm bài</button>
+            </div>
+            ${state.examHistory.length ? `<div class="mt-4" style="border-top:1px solid var(--border);padding-top:12px;"><strong>Lịch sử gần đây</strong>${state.examHistory.slice(0,5).map(h => `<div class="flex justify-between" style="font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--border);"><span><strong>${h.score}/10</strong> (${h.correct}/${h.total} đúng • ${h.time})</span><span style="color:var(--text-muted)">${h.date}</span></div>`).join('')}</div>` : ''}
+          </div>`;
+        return;
+      }
+      if (exam.done) {
+        const correct = exam.qs.filter((q, i) => exam.ans[i] === q.answer).length;
+        const score = ((correct / exam.qs.length) * 10).toFixed(2), letters = ['A','B','C','D'];
+        el.innerHTML = `
+          <div class="card mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div><h2 style="font-size:22px;font-weight:800;">Điểm: <span style="color:var(--primary)">${score}/10</span></h2><p style="font-size:13px;color:var(--text-muted);">Đúng ${correct}/${exam.qs.length} câu • Thời gian: ${fmt(exam.totalSec - exam.rem)}</p></div>
+            <button onclick="clearInterval(exam.tid);exam=null;renderExam()" class="btn btn-primary btn-sm">Thi đề mới</button>
+          </div>
+          <div style="display:grid;gap:10px;">
+            ${exam.qs.map((q, i) => {
+              const ua = exam.ans[i], ok = ua === q.answer;
+              return `<div class="card" style="border-color:${ok?'var(--success-border)':'var(--danger-border)'};padding:14px;">
+                <div class="flex justify-between mb-2" style="font-size:12px;font-weight:700;"><span>Câu ${i+1} (#${q.id})</span><span style="color:${ok?'var(--success)':'var(--danger)'}">${ok?'✅ Đúng':'❌ Sai'}</span></div>
+                <div style="font-weight:600;margin-bottom:6px;">${esc(q.question)}</div>
+                <div style="font-size:12.5px;margin-bottom:6px;">Bạn chọn: <strong>${ua!==undefined?letters[ua]:'—'}</strong> • Đáp án: <strong style="color:var(--success)">${letters[q.answer]}. ${esc(q.options[q.answer])}</strong></div>
+                <div class="explain-box ${ok?'ok':'bad'}">${esc(q.explanation)} <button onclick="openTheory(${q.topic})" class="btn btn-secondary btn-sm mt-2">📖 Xem Chương ${q.topic}</button></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+        return;
+      }
+      const q = exam.qs[exam.cur], ua = exam.ans[exam.cur], letters = ['A','B','C','D'];
+      el.innerHTML = `
+        <div class="grid-practice">
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="flex justify-between items-center" style="border-bottom:1px solid var(--border);padding-bottom:8px;">
+              <span class="badge badge-primary">Câu ${exam.cur+1}/${exam.qs.length}</span>
+              <span id="ex-t" style="font-family:var(--font-mono);font-weight:800;">⏱ ${fmt(exam.rem)}</span>
+            </div>
+            <div style="font-size:15.5px;font-weight:700;">${esc(q.question)}</div>
+            ${q.code ? `<div class="code-wrap"><pre class="code-block"><code>${highlightCpp(q.code, q.type==='fill'?{state:'empty'}:null)}</code></pre></div>` : ''}
+            <div class="option-list">${q.options.map((o,i) => `<button class="option-btn ${ua===i?'selected':''}" onclick="exam.ans[${exam.cur}]=${i};renderExam()"><span class="option-key">${letters[i]}</span><span class="option-text">${esc(o)}</span></button>`).join('')}</div>
+            <div class="flex justify-between"><button onclick="exam.cur--;renderExam()" ${exam.cur===0?'disabled':''} class="btn btn-secondary">← Trước</button><button onclick="exam.cur++;renderExam()" ${exam.cur===exam.qs.length-1?'disabled':''} class="btn btn-primary">Tiếp →</button></div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="palette-grid" style="grid-template-columns:repeat(6,1fr);">${exam.qs.map((_,i) => `<button class="pal-btn ${exam.ans[i]!==undefined?'done':''} ${i===exam.cur?'current':''}" onclick="exam.cur=${i};renderExam()">${i+1}</button>`).join('')}</div>
+            <button onclick="submitExam()" class="btn btn-success mt-3" style="width:100%;">Nộp bài thi</button>
+          </div>
+        </div>`;
+    }
+    function startExam() {
+      const cnt = parseInt(document.getElementById('ex-count').value, 10);
+      const mix = document.getElementById('ex-mix').value;
+      const mins = parseInt(document.getElementById('ex-mins').value, 10);
+      let pool = mix === 'mcq' ? shuffleArray(QUESTIONS.filter(q => q.type === 'mcq')).slice(0, cnt)
+        : mix === 'fill' ? shuffleArray(QUESTIONS.filter(q => q.type === 'fill')).slice(0, cnt)
+        : shuffleArray([...shuffleArray(QUESTIONS.filter(q => q.type === 'mcq')).slice(0, Math.round(cnt*0.75)), ...shuffleArray(QUESTIONS.filter(q => q.type === 'fill')).slice(0, cnt - Math.round(cnt*0.75))]);
+      exam = { qs: pool, ans: {}, cur: 0, totalSec: mins * 60, rem: mins * 60, done: false, tid: null };
+      exam.tid = setInterval(() => {
+        if (!exam || exam.done) return;
+        exam.rem--;
+        const t = document.getElementById('ex-t'); if (t) t.textContent = `⏱ ${fmt(Math.max(0, exam.rem))}`;
+        if (exam.rem <= 0) submitExam();
+      }, 1000);
+      renderExam();
+    }
+    function submitExam() {
+      if (!exam || exam.done) return;
+      clearInterval(exam.tid); exam.done = true;
+      const correct = exam.qs.filter((q, i) => exam.ans[i] === q.answer).length;
+      state.examHistory.unshift({ score: ((correct / exam.qs.length) * 10).toFixed(2), correct, total: exam.qs.length, time: fmt(exam.totalSec - exam.rem), date: new Date().toLocaleString('vi-VN') });
+      state.examHistory = state.examHistory.slice(0, 15);
+      saveState(); renderExam();
+    }
+
+    /* =========================================================================
+       11. TAB 5: BANK (600 QUESTIONS, 25/PAGE)
+       ========================================================================= */
+    function renderBank() {
+      const el = document.getElementById('view-bank');
+      const kw = bf.q.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(q => {
+        if (bf.type !== 'all' && q.type !== bf.type) return false;
+        if (bf.topic !== 'all' && q.topic !== Number(bf.topic)) return false;
+        if (bf.status === 'wrong' && !state.wrongIds.includes(q.id)) return false;
+        if (kw && !`${q.id} ${q.question} ${q.code} ${q.options.join(' ')}`.toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const per = 25, tPages = Math.max(1, Math.ceil(filtered.length / per));
+      if (bf.page >= tPages) bf.page = tPages - 1;
+      const slice = filtered.slice(bf.page * per, (bf.page + 1) * per), letters = ['A','B','C','D'];
+      el.innerHTML = `
+        <div class="filter-bar mb-3">
+          <input id="bk-q" class="input" style="flex:1;min-width:200px;" value="${esc(bf.q)}" placeholder="Tìm từ khóa, code, ID..." />
+          <select id="bk-type" class="select"><option value="all">Tất cả</option><option value="mcq" ${bf.type==='mcq'?'selected':''}>MCQ</option><option value="fill" ${bf.type==='fill'?'selected':''}>Điền khuyết</option></select>
+          <select id="bk-topic" class="select"><option value="all">10 chủ đề</option>${TOPICS.map(t => `<option value="${t.id}" ${Number(bf.topic)===t.id?'selected':''}>${t.id}. ${t.short}</option>`).join('')}</select>
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted)">${filtered.length} câu</span>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          ${slice.map(q => {
+            const open = !!bkOpen[q.id];
+            return `<div class="bank-item">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2"><span class="badge badge-primary">#${q.id}</span><span class="badge ${q.type==='fill'?'badge-warn':'badge-neutral'}">${q.type==='fill'?'Điền khuyết':'MCQ'}</span><span class="badge badge-neutral">C${q.topic}</span></div>
+                <div class="flex gap-2">
+                  <button onclick="bkOpen[${q.id}]=!bkOpen[${q.id}];renderBank()" class="btn btn-secondary btn-sm">${open?'Ẩn':'Đáp án'}</button>
+                  <button onclick="openPractice({type:'all',topic:'all',diff:'all',status:'all'},${q.id})" class="btn btn-primary btn-sm">Luyện →</button>
+                </div>
+              </div>
+              <div style="font-size:14px;font-weight:600;">${esc(q.question)}</div>
+              ${open ? `${q.code?`<div class="code-wrap"><pre class="code-block"><code>${highlightCpp(q.code, q.type==='fill'?{state:'correct',chosen:q.options[q.answer]}:null)}</code></pre></div>`:''}<div class="explain-box ok"><strong>${letters[q.answer]}. ${esc(q.options[q.answer])}</strong> — ${esc(q.explanation)}</div>` : ''}
+            </div>`;
+          }).join('') || '<div style="padding:28px;text-align:center;color:var(--text-muted);">Không có kết quả.</div>'}
+        </div>
+        <div class="flex justify-between mt-3">
+          <button onclick="bf.page--;renderBank()" ${bf.page===0?'disabled':''} class="btn btn-secondary btn-sm">← Trước</button>
+          <span style="font-size:12.5px;color:var(--text-muted);">Trang ${bf.page+1}/${tPages}</span>
+          <button onclick="bf.page++;renderBank()" ${bf.page===tPages-1?'disabled':''} class="btn btn-secondary btn-sm">Sau →</button>
+        </div>
+      `;
+      const sr = document.getElementById('bk-q');
+      sr.oninput = e => { bf.q = e.target.value; bf.page = 0; renderBank(); const ns = document.getElementById('bk-q'); ns.focus(); ns.setSelectionRange(ns.value.length, ns.value.length); };
+      document.getElementById('bk-type').onchange = e => { bf.type = e.target.value; bf.page = 0; renderBank(); };
+      document.getElementById('bk-topic').onchange = e => { bf.topic = e.target.value; bf.page = 0; renderBank(); };
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (activeTab !== 'practice' || !pList.length) return;
+      if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase(), q = pList[pIdx];
+      if (['a','1'].includes(k)) answerP(q.id, 0);
+      else if (k === 'b') toggleBm(q.id);
+      else if (k === '2') answerP(q.id, 1);
+      else if (['c','3'].includes(k)) answerP(q.id, 2);
+      else if (['d','4'].includes(k)) answerP(q.id, 3);
+      else if (k === 'arrowright' || k === 'enter') moveP(1);
+      else if (k === 'arrowleft') moveP(-1);
+    });
+
+    switchTab('overview');
+  </script>
+</body>
+</html>
